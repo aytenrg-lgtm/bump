@@ -98,7 +98,11 @@ export const uid = () => Math.random().toString(36).slice(2, 9);
 /** Ссылки модератора: ?task=1|2|3, ?state=error|loading. */
 function readUrl() {
   const q = new URLSearchParams(location.search);
-  return { task: q.get('task'), state: q.get('state') };
+  // Для публикации ссылкой (claude.ai) — те же режимы через хеш: #task-2, #task-2-error, #loading
+  const h = location.hash.slice(1);
+  const ht = h.match(/task-(\d)/)?.[1] ?? null;
+  const hs = h.match(/error|loading/)?.[0] ?? null;
+  return { task: q.get('task') ?? ht, state: q.get('state') ?? hs, viaHash: !!(ht || hs) };
 }
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
@@ -135,7 +139,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   // Убираем параметры из адреса, чтобы обновление страницы не сбрасывало сессию.
   useEffect(() => {
     // Восстанавливаем записи истории браузера под текущий стек экранов
-    const path = url.task || url.state ? location.pathname : location.href;
+    const path = url.viaHash ? location.pathname + location.search : url.task || url.state ? location.pathname : location.href;
     history.replaceState({ depth: 1 }, '', path);
     for (let d = 2; d <= stack.length; d++) history.pushState({ depth: d }, '', path);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -206,7 +210,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setStack([{ name: 'cabinet' }]);
     history.replaceState({ depth: 1 }, '');
     save(ss(), KEY + '-mode', { error: false, loading: false });
-    location.replace(location.pathname);
+    save(ls(), KEY, emptyData());
+    save(ss(), NAV_KEY, [{ name: 'cabinet' }]);
+    location.reload();
   }, []);
 
   const value = useMemo<Ctx>(
