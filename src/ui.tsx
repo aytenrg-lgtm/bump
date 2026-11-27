@@ -105,7 +105,7 @@ export function Sheet({ title, onClose, children, footer }: { title: string; onC
             {I.close()}
           </button>
         </div>
-        <div className="overflow-y-auto noscroll">{children}</div>
+        <div className="overflow-y-auto noscroll sheet-body">{children}</div>
         {footer}
       </div>
     </Layer>

@@ -65,3 +65,12 @@ body {
 .device [data-name="Cards mobile"] .w-\[166px\] { width: 100% !important; }
 /* Только Helvetica Neue — во всех элементах, включая сгенерированные из Figma */
 .device, .device * { font-family: var(--hn) !important; }
+
+/* Убираем «дёрганье» при прокрутке на iPhone:
+   страница целиком не скроллится и не пружинит, прокрутка не передаётся
+   от колеса времени и шторки к экрану под ними. */
+html, body { overscroll-behavior: none; }
+@media (max-width: 500px) {
+  html, body { position: fixed; inset: 0; overflow: hidden; }
+}
+.screen, .wheel, .sheet-body { overscroll-behavior: contain; }

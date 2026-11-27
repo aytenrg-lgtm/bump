@@ -14,6 +14,12 @@ npm run build:single  # один HTML + папка fa/ в dist-single/ (для �
 
 В Figma Make: «Open a folder» → эта папка. Настройки для Make лежат в `.figma/make/`.
 
+## Где открыт прототип
+
+- Figma Make (склонирован из GitHub `aytenrg-lgtm/-`), опубликован: https://note-flute-63855449.figma.site/ — режимы через хеш: `#task-1`, `#task-2`, `#task-3`, `#task-2-error`, `#task-2-loading`.
+- Приватная страница claude.ai (артефакт «Прототип «График поднятий»»).
+- Правки в Make не синхронизируются с GitHub и папкой на компьютере (GitHub в Make не подключён).
+
 ## Ссылки модератора
 
 | Ссылка | Что происходит |
