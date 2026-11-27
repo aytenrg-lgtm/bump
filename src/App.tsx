@@ -12,7 +12,7 @@ import { HistoryScreen } from './screens/HistoryScreen';
 function render(s: Screen, active: boolean) {
   switch (s.name) {
     case 'cabinet': return <CabinetScreen scrollToAds={s.scrollToAds} active={active} />;
-    case 'menu': return <MenuScreen />;
+    case 'menu': return <MenuScreen from={s.from ?? 'cabinet'} />;
     case 'schedules': return <SchedulesScreen active={active} />;
     case 'form': return <FormScreen mode={s.mode} id={s.id} active={active} />;
     case 'applySelect': return <ApplySelectScreen scheduleId={s.scheduleId} />;

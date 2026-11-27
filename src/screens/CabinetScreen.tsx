@@ -5,6 +5,7 @@ import { useStore } from '../store';
 import { money } from '../logic';
 import { ADS } from '../data';
 import { ServiceSheet } from './ServiceSheet';
+import { TabBar } from './TabBar';
 
 const CARD = ['33217:18882', '33217:18883', '33217:18884', '33217:18885', '33217:18886', '33217:18887', '33217:18888', '33217:18889'];
 
@@ -47,11 +48,11 @@ export function CabinetScreen({ scrollToAds, active }: { scrollToAds?: boolean; 
       <GenWrap
         scope="cabinet"
         on={on}
-        hide={['33217:18891', 'I33217:18892;8259:85279']}
-        css={`& [data-node-id="33217:18892"]{position:sticky!important;bottom:0;left:auto;z-index:5;padding-bottom:env(safe-area-inset-bottom);background:#fff}`}
+        hide={['33217:18891', '33217:18892']}
       >
         <Cabinet tx={{ '33217:18827': `${money(data.balance)} ₼` }} />
       </GenWrap>
+      <TabBar />
       {single !== null && active && (
         <ServiceSheet adIds={[single]} onClose={() => setSingle(null)} origin="cabinetSingle" />
       )}

@@ -44,7 +44,7 @@ export function SchedulesScreen({ active }: { active: boolean }) {
 
   return (
     <div className="bg-white min-h-full flex flex-col">
-      <NavBar left={<NavBtn onClick={() => back()}>{I.back()}</NavBtn>} right={<div className="py-[12px]">{I.more()}</div>} />
+      <NavBar left={<NavBtn onClick={() => back()}>{I.back()}</NavBtn>} right={<NavBtn onClick={() => push({ name: 'menu', from: 'schedules' })}>{I.more()}</NavBtn>} />
       <div className="flex flex-col gap-[20px] px-[15px] pb-[20px] flex-1">
         <div className="flex h-[60px] items-center justify-between py-[10px]">
           <p className="font-bold text-[20px] leading-[normal]">График поднятий</p>

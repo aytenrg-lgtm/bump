@@ -63,3 +63,5 @@ body {
 /* Карточки объявлений тянутся на широких телефонах */
 .device [data-name="Cards mobile"] { width: calc(50% - 6.5px) !important; }
 .device [data-name="Cards mobile"] .w-\[166px\] { width: 100% !important; }
+/* Только Helvetica Neue — во всех элементах, включая сгенерированные из Figma */
+.device, .device * { font-family: var(--hn) !important; }

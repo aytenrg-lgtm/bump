@@ -149,7 +149,7 @@ function ProlongBlock({ className, active = "No", arrowLeft = false, hovered = "
         <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-w-px relative" id={isVipAndOffAndNoAndNoAndNo ? "node-16051_252755" : "node-16051_252717"} data-name="Container">
           <div className="content-stretch flex flex-col gap-[4px] items-start justify-center pl-[15px] py-[10px] relative shrink-0 w-full" id={isVipAndOffAndNoAndNoAndNo ? "node-16051_252756" : "node-16051_252718"} data-name="Container">
             <div className={`relative shrink-0 ${isVipAndOffAndNoAndNoAndNo ? "content-stretch flex gap-[5px] items-center justify-center" : "h-[17px] w-[78px]"}`} id={isVipAndOffAndNoAndNoAndNo ? "node-16051_252757" : "node-16051_252719"} data-name="Service name">
-              <p className={`[word-break:break-word] font-["Helvetica_Neue:Medium"] leading-[normal] not-italic text-[#212c3a] text-[14px] whitespace-nowrap ${isVipAndOffAndNoAndNoAndNo ? "relative shrink-0" : "absolute left-0 top-0"}`} id={isVipAndOffAndNoAndNoAndNo ? "node-16051_252758" : "node-16051_252720"}>
+              <p className={`[word-break:break-word] font-medium leading-[normal] not-italic text-[#212c3a] text-[14px] whitespace-nowrap ${isVipAndOffAndNoAndNoAndNo ? "relative shrink-0" : "absolute left-0 top-0"}`} id={isVipAndOffAndNoAndNoAndNo ? "node-16051_252758" : "node-16051_252720"}>
                 {isVipAndOffAndNoAndNoAndNo ? "VIP" : isPremiumAndOffAndNoAndNoAndNo ? "Премиум" : ""}
               </p>
               {isPremiumAndOffAndNoAndNoAndNo && (
@@ -249,7 +249,7 @@ function ButtonEditDelete({ className, type = "edit" }: ButtonEditDeleteProps) {
   const isDelete = type === "delete";
   return (
     <div className={className || `bg-white border border-solid content-stretch flex h-[50px] items-center justify-center px-[35px] py-[15px] relative rounded-[14px] w-[145px] ${isDelete ? "border-[#ff586d]" : "border-[#4c88f9]"}`} id={isDelete ? "node-3069_129021" : "node-3069_129018"}>
-      <p className={`[word-break:break-word] font-["Helvetica_Neue:Regular"] leading-[normal] not-italic relative text-[15px] text-center ${isDelete ? "flex-[1_0_0] min-w-px text-[#ff586d]" : "shrink-0 text-[#4c88f9] whitespace-nowrap"}`} id={isDelete ? "node-3069_129022" : "node-3069_129020"}>
+      <p className={`[word-break:break-word] font-normal leading-[normal] not-italic relative text-[15px] text-center ${isDelete ? "flex-[1_0_0] min-w-px text-[#ff586d]" : "shrink-0 text-[#4c88f9] whitespace-nowrap"}`} id={isDelete ? "node-3069_129022" : "node-3069_129020"}>
         {isDelete ? "Удалить" : "Редактировать"}
       </p>
     </div>

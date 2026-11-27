@@ -26,7 +26,7 @@ export type BumpPreselect = { scheduleId?: string; snap?: Snap; packageCount?: n
 
 export type Screen =
   | { name: 'cabinet'; scrollToAds?: boolean }
-  | { name: 'menu' }
+  | { name: 'menu'; from?: 'cabinet' | 'schedules' }
   | { name: 'schedules' }
   | { name: 'form'; mode: 'new' | 'edit' | 'modal'; id?: string }
   | { name: 'applySelect'; scheduleId: string }

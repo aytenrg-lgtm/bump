@@ -12,12 +12,14 @@ const SHOP_CARDS: Record<string, number> = {
 
 /** 5.1 · Страница объявления по шаблону макета. */
 export function AdScreen({ adId }: { adId: number }) {
-  const { data, push, back } = useStore();
+  const { data, push, back, stack } = useStore();
   const ad = ADS.find((a) => a.id === adId)!;
   const active = activeScheduleFor(adId, data.applications);
 
   const on: Record<string, () => void> = {
     'I33328:13922;6262:51419': () => back(),
+    // Исключение для сценария: логотип tap.az ведёт в кабинет
+    'I33328:13922;6262:51420': () => back(stack.length - 1),
     '33328:13936': () => push({ name: 'history', adId }),
     'I33328:13947;21653:265979': () => push({ name: 'bump', adIds: [adId], origin: 'ad' }),
   };
@@ -25,7 +27,7 @@ export function AdScreen({ adId }: { adId: number }) {
     on[id] = () => (n === adId ? undefined : push({ name: 'ad', adId: n }));
   });
 
-  const hide = ['I33328:13922;6262:51419'].slice(1);
+  const hide: string[] = [];
   if (!active) hide.push('33328:13933');
   if (!ad.color) hide.push('33328:13963');
 

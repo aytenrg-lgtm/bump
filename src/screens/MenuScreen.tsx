@@ -10,12 +10,24 @@ const ic = (src: string, inset = '0') => (
 );
 
 /** 1.2 · Меню кабинета B2B. Работает только «График поднятий». */
-export function MenuScreen() {
-  const { push, back } = useStore();
+export function MenuScreen({ from }: { from: 'cabinet' | 'schedules' }) {
+  const { replaceTop, back, stack } = useStore();
+  const onMain = from === 'cabinet';
   const items: Item[] = [
-    { label: 'Основное', icon: ic('fa/9f861.svg', '4.17% 6.25% 6.25% 4.17%'), active: true },
+    {
+      label: 'Основное',
+      icon: ic(onMain ? 'fa/9f861.svg' : 'fa/a7552.svg', '4.17% 6.25% 6.25% 4.17%'),
+      active: onMain,
+      onClick: () => back(onMain ? 1 : stack.length - 1),
+    },
     { label: 'История операций', icon: ic('fa/4bfac.svg', '6.86% 10.88% 7.36% 11.53%') },
-    { label: 'График поднятий', icon: ic('fa/da31f.svg'), badge: true, onClick: () => push({ name: 'schedules' }) },
+    {
+      label: 'График поднятий',
+      icon: ic(onMain ? 'fa/da31f.svg' : 'fa/da31f-blue.svg'),
+      active: !onMain,
+      badge: true,
+      onClick: () => (onMain ? replaceTop({ name: 'schedules' }) : back()),
+    },
     { label: 'Мои карты', icon: ic('fa/0f3a9.svg', '12.5% 5.67% 7.61% 8.33%') },
     { label: 'Лимиты', icon: ic('fa/365e2.svg') },
     { label: 'Пакеты', icon: ic('fa/0d633.svg', '11.85% 8.42% 11.36% 8.42%') },

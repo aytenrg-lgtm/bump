@@ -1,4 +1,4 @@
-import { STATIC_HISTORY, NOW_TIME } from './data';
+import { NOW_TIME } from './data';
 import type { Application } from './store';
 import { daysLabel, nextBump, timesText, toMin } from './logic';
 
@@ -52,25 +52,13 @@ export function historyFor(adId: number, apps: Application[]): HistRow[] {
         detail: { times: t, days: daysLabel(s.days), applied: a.appliedAt, done: `0 из ${total}`, next: nextBump(s.times) },
       };
     });
-  const stat: HistRow[] =
-    adId === 1
-      ? STATIC_HISTORY.map((h, i) => ({
-          key: 's' + i,
-          title: h.title,
-          times: h.times,
-          done: h.done,
-          active: h.active,
-          detail: h.detail ? { times: h.times, days: h.detail.days, applied: h.detail.applied, next: h.detail.next, done: h.done } : undefined,
-          repeat: h.repeat,
-        }))
-      : [];
-  return [...session, ...stat];
+  // Показываем только то, что участник применил в рамках сессии
+  return session;
 }
 
 /** Для блока «График поднятий» на странице объявления. */
 export function activeScheduleFor(adId: number, apps: Application[]): { next: string } | null {
   const last = apps.filter((a) => a.adId === adId && a.kind === 'schedule').pop();
   if (last?.snap) return { next: nextBump(last.snap.times) };
-  if (adId === 1) return { next: 'Сегодня, 16:00' };
   return null;
 }
