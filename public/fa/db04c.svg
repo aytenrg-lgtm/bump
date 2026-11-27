@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="45" height="45" viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="plus-5">
+<circle id="Oval" cx="22.5" cy="22.5" r="22.5" fill="url(#paint0_linear_0_1306)"/>
+<path id="Shape" d="M32.6189 21.2856H23.3094V12.3808C23.3094 11.9331 22.9467 11.5713 22.4999 11.5713C22.053 11.5713 21.6903 11.9331 21.6903 12.3808V21.2856H12.3808C11.934 21.2856 11.5713 21.6474 11.5713 22.0951C11.5713 22.5428 11.934 22.9046 12.3808 22.9046H21.6903V32.6189C21.6903 33.0666 22.053 33.4284 22.4999 33.4284C22.9467 33.4284 23.3094 33.0666 23.3094 32.6189V22.9046H32.6189C33.0658 22.9046 33.4284 22.5428 33.4284 22.0951C33.4284 21.6474 33.0658 21.2856 32.6189 21.2856Z" fill="white" stroke-width="1.17143" stroke="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1306" x1="-22.5" y1="22.5" x2="22.5" y2="67.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE5722"/>
+<stop offset="0.52908" stop-color="#FE5631"/>
+<stop offset="0.832941" stop-color="#FE5449"/>
+<stop offset="1" stop-color="#FE6168"/>
+</linearGradient>
+</defs>
+</svg>

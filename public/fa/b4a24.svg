@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="10.62" height="10.6186" viewBox="0 0 10.62 10.6186" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 6">
+<mask id="mask0_0_293" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="11" height="11">
+<path id="Clip 5" d="M0 0H10.62V10.6186H0V0Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_293)">
+<path id="Fill 4" d="M5.31103 1.4276C3.17003 1.4276 1.42803 3.1686 1.42803 5.3096C1.42103 7.4436 3.15003 9.1836 5.28203 9.1916L5.31103 9.9056V9.1916C7.45103 9.1916 9.19203 7.4496 9.19203 5.3096C9.19203 3.1686 7.45103 1.4276 5.31103 1.4276M5.31103 10.6186H5.27903C2.35703 10.6096 -0.00996843 8.2266 3.15694e-05 5.3066C3.15694e-05 2.3816 2.38203 -0.000399992 5.31103 -0.000399992C8.23903 -0.000399992 10.62 2.3816 10.62 5.3096C10.62 8.2376 8.23903 10.6186 5.31103 10.6186" fill-rule="evenodd" clip-rule="evenodd" fill="#212C3A"/>
+</g>
+</g>
+</svg>

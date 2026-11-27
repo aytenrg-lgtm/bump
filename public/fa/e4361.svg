@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Combined Shape" d="M10.4324 0.173835L19.6824 9.0404C19.8875 9.24547 20 9.5154 20 9.79128C20 10.3655 19.5324 10.833 18.9582 10.833H17.5V18.333C17.5 19.2537 16.7541 19.9995 15.8333 19.9995H11.9833V14.9883C11.9833 14.436 11.5356 13.9883 10.9833 13.9883H9.01561C8.46332 13.9883 8.01561 14.436 8.01561 14.9883V19.9995H4.16671C3.24584 19.9995 2.5 19.2537 2.5 18.333V10.833H1.04172C0.467528 10.833 0 10.3655 0 9.79128C0 9.5154 0.112457 9.24547 0.30838 9.04955L9.56755 0.173835C9.80909 -0.0579451 10.1909 -0.0579451 10.4324 0.173835ZM8.01561 19.9995V20H11.9833V19.9995H8.01561Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_1010)"/>
+<defs>
+<linearGradient id="paint0_linear_0_1010" x1="-9.99998" y1="10" x2="10" y2="30" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE5722"/>
+<stop offset="0.52908" stop-color="#FE5631"/>
+<stop offset="0.832941" stop-color="#FE5449"/>
+<stop offset="1" stop-color="#FE6168"/>
+</linearGradient>
+</defs>
+</svg>

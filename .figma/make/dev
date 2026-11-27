@@ -1,0 +1,2 @@
+#!/bin/sh
+npm run dev -- --port "${PORT:-3000}" --strictPort --host

@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --hn: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: var(--hn);
+  color: #212c3a;
+  background: #e9ebf0;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+@layer base {
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+  input { font: inherit; }
+}
+
+/* Рамка телефона на десктопе, полный экран на телефоне */
+.device {
+  position: relative; width: 375px; height: 812px; overflow: hidden;
+  background: #fff; border-radius: 44px;
+  box-shadow: 0 0 0 10px #1c1c1e, 0 30px 80px rgba(0,0,0,.25);
+}
+.stage { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 30px 0; }
+@media (max-width: 500px) {
+  body { background: #fff; }
+  .stage { padding: 0; display: block; height: 100%; }
+  .device { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+}
+.screen { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+.screen.hidden-screen { visibility: hidden; pointer-events: none; }
+.screen::-webkit-scrollbar { display: none; }
+.noscroll::-webkit-scrollbar { display: none; }
+.noscroll { scrollbar-width: none; }
+
+/* Сгенерированные экраны: кликабельные узлы */
+[data-click] { cursor: pointer; }
+
+/* Анимации оверлеев */
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp { from { transform: translateY(100%) } to { transform: translateY(0) } }
+@keyframes popIn { from { opacity: 0; transform: scale(.96) } to { opacity: 1; transform: scale(1) } }
+@keyframes snackIn { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes spin { to { transform: rotate(360deg) } }
+@keyframes shimmer { 0% { opacity: .55 } 50% { opacity: 1 } 100% { opacity: .55 } }
+.anim-fade { animation: fadeIn .2s ease-out both; }
+.anim-up { animation: slideUp .2s ease-out both; }
+.anim-pop { animation: popIn .2s ease-out both; }
+.anim-snack { animation: snackIn .2s ease-out both; }
+.skeleton { animation: shimmer 1.2s ease-in-out infinite; }
+
+/* Колесо выбора времени */
+.wheel { height: 224px; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; }
+.wheel::-webkit-scrollbar { display: none; }
+.wheel > div { scroll-snap-align: center; }
+
+/* Сгенерированные из Figma блоки фиксированной ширины растягиваем на ширину экрана телефона */
+.device .w-\[375px\] { width: 100% !important; }
+#overlay-root { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
+#overlay-root > * { pointer-events: auto; }
+/* Карточки объявлений тянутся на широких телефонах */
+.device [data-name="Cards mobile"] { width: calc(50% - 6.5px) !important; }
+.device [data-name="Cards mobile"] .w-\[166px\] { width: 100% !important; }

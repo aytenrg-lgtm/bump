@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20.5367" height="20" viewBox="0 0 20.5367 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Logout">
+<path id="Fill 1" d="M9.319 20H4.433C1.989 20 0 18.011 0 15.565V4.436C0 1.99 1.989 0 4.433 0H9.308C11.754 0 13.744 1.99 13.744 4.436V5.368C13.744 5.782 13.408 6.118 12.994 6.118C12.58 6.118 12.244 5.782 12.244 5.368V4.436C12.244 2.816 10.927 1.5 9.308 1.5H4.433C2.816 1.5 1.5 2.816 1.5 4.436V15.565C1.5 17.184 2.816 18.5 4.433 18.5H9.319C10.931 18.5 12.244 17.188 12.244 15.576V14.633C12.244 14.219 12.58 13.883 12.994 13.883C13.408 13.883 13.744 14.219 13.744 14.633V15.576C13.744 18.016 11.758 20 9.319 20" fill-rule="evenodd" clip-rule="evenodd" fill="#212C3A"/>
+<g id="Group 5">
+<mask id="mask0_0_337" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="6" y="9" width="15" height="2">
+<path id="Clip 4" d="M6.9958 9.25H20.5367V10.75H6.9958V9.25Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_337)">
+<path id="Fill 3" d="M19.7868 10.75H7.7458C7.3318 10.75 6.9958 10.414 6.9958 10C6.9958 9.586 7.3318 9.25 7.7458 9.25H19.7868C20.2008 9.25 20.5368 9.586 20.5368 10C20.5368 10.414 20.2008 10.75 19.7868 10.75" fill-rule="evenodd" clip-rule="evenodd" fill="#212C3A"/>
+</g>
+</g>
+<g id="Group 8">
+<mask id="mask1_0_337" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="16" y="6" width="5" height="8">
+<path id="Clip 7" d="M16.1093 6.33525H20.5367V13.666H16.1093V6.33525Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask1_0_337)">
+<path id="Fill 6" d="M16.8591 13.666C16.6671 13.666 16.4741 13.593 16.3281 13.445C16.0361 13.151 16.0371 12.677 16.3301 12.385L18.7241 10L16.3301 7.616C16.0371 7.324 16.0351 6.85 16.3281 6.556C16.6201 6.262 17.0941 6.262 17.3881 6.554L20.3161 9.469C20.4581 9.609 20.5371 9.801 20.5371 10C20.5371 10.199 20.4581 10.391 20.3161 10.531L17.3881 13.447C17.2421 13.593 17.0501 13.666 16.8591 13.666" fill-rule="evenodd" clip-rule="evenodd" fill="#212C3A"/>
+</g>
+</g>
+</g>
+</svg>
