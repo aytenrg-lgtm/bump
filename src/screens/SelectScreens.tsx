@@ -1,3 +1,4 @@
+import { tt, L } from '../i18n';
 import { useState } from 'react';
 import { useStore } from '../store';
 import { ADS, AD_DATE, MAX_SELECT } from '../data';
@@ -26,7 +27,7 @@ function Grid({ sel, toggle, orange }: { sel: number[]; toggle: (id: number) => 
                 <p className="font-bold text-[16px] leading-[20px]">{a.price}</p>
                 <p className="text-[14px] leading-[17px] line-clamp-2">{a.title}</p>
               </div>
-              <p className="text-[13px] text-[#8d94ad] leading-[16px]">{AD_DATE}</p>
+              <p className="text-[13px] text-[#8d94ad] leading-[16px]">{tt(AD_DATE)}</p>
             </div>
           </button>
         );
@@ -51,7 +52,7 @@ export function ApplySelectScreen({ scheduleId }: { scheduleId: string }) {
       <div className="bg-white flex h-[60px] items-center gap-[20px] px-[15px] sticky top-0 z-10">
         <NavBtn onClick={() => back()}>{I.close()}</NavBtn>
         <p className="font-medium text-[16px]">
-          Выбрано {sel.length} из {MAX_SELECT}
+          {L.selected(sel.length, MAX_SELECT)}
         </p>
       </div>
       <div className="px-[15px] pt-[15px] pb-[20px]">
@@ -59,7 +60,7 @@ export function ApplySelectScreen({ scheduleId }: { scheduleId: string }) {
       </div>
       <BottomBar>
         <Button disabled={sel.length === 0} onClick={() => push({ name: 'bump', adIds: sel, origin: 'schedules', pre: { scheduleId } })}>
-          Продолжить ({sel.length})
+          {L.continueN(sel.length)}
         </Button>
       </BottomBar>
     </div>
@@ -77,24 +78,24 @@ export function PromoteSelectScreen({ active }: { active: boolean }) {
         left={<NavBtn onClick={() => back()}>{I.back()}</NavBtn>}
         right={
           <button className="text-[15px] text-[#4c88f9] h-[60px]" onClick={() => back()}>
-            Отмена
+            {tt("Отмена")}
           </button>
         }
       />
       <div className="px-[15px] py-[10px] flex flex-col gap-[20px] flex-1">
-        <p className="font-bold text-[22px] leading-[27px]">Рекламировать</p>
+        <p className="font-bold text-[22px] leading-[27px]">{tt("Рекламировать")}</p>
         <div className="flex flex-col gap-[15px]">
           <div className="bg-[#fff9e8] rounded-[14px] p-[15px] text-[12px] leading-[16px]">
-            Выберите объявления, которые вы хотите продвигать.
+            {tt("Выберите объявления, которые вы хотите продвигать.")}
             <br />
-            За раз можно выбрать не более 12 объявлений.
+            {tt("За раз можно выбрать не более 12 объявлений.")}
           </div>
           <Grid sel={sel} toggle={toggle} orange />
         </div>
       </div>
       {sel.length > 0 && (
         <BottomBar>
-          <Button onClick={() => setSvc(true)}>Продолжить ({sel.length})</Button>
+          <Button onClick={() => setSvc(true)}>{L.continueN(sel.length)}</Button>
         </BottomBar>
       )}
       {active && svc && <ServiceSheet adIds={sel} origin="promote" onClose={() => setSvc(false)} />}

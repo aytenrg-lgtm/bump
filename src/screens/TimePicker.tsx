@@ -1,3 +1,4 @@
+import { tt } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Sheet, Button } from '../ui';
 
@@ -54,9 +55,9 @@ export function TimePicker({
       onClose={onClose}
       footer={
         <>
-          {dup && <p className="px-[15px] text-[14px] text-[#ff586d] leading-[normal]">Это время уже есть в графике — выберите другое</p>}
+          {dup && <p className="px-[15px] text-[14px] text-[#ff586d] leading-[normal]">{tt("Это время уже есть в графике — выберите другое")}</p>}
           <div className="px-[15px] pt-[10px] pb-[20px]">
-            <Button onClick={() => !dup && onDone(cur)}>Готово</Button>
+            <Button onClick={() => !dup && onDone(cur)}>{tt("Готово")}</Button>
           </div>
         </>
       }

@@ -1,13 +1,14 @@
+import { tt, L } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import { useStore, uid, type BumpOrigin, type BumpPreselect, type Snap, type Application } from '../store';
 import { DEFAULT_PACKAGE, MAX_SCHEDULES, NOW_TIME, PACKAGES } from '../data';
-import { bumpsLabel, daysLabel, listRu, money, pastTimes, schedulePrice, timesText, todayStr } from '../logic';
+import { bumpsLabel, daysLabel, money, pastTimes, schedulePrice, timesText, todayStr } from '../logic';
 import { BottomBar, Button, I, Layer, Popup, Radio, Sheet } from '../ui';
 
 type Sel = { type: 'package'; count: number } | { type: 'schedule'; id?: string; snap: Snap };
 type Method = 'account' | 'card' | 'terminal';
 
-const pkgLabel = (c: number) => `${c} ${c === 3 ? 'раза' : 'раз'} (каждые 8 часов)`;
+const pkgLabel = (c: number) => L.pkg(c);
 
 /** 4.1 / 4.5 / «Поднять» / сценарий 1 дня · Модалка «Поднять объявление». */
 export function BumpScreen({ adIds, origin, pre, active }: { adIds: number[]; origin: BumpOrigin; pre?: BumpPreselect; active: boolean }) {
@@ -83,8 +84,8 @@ export function BumpScreen({ adIds, origin, pre, active }: { adIds: number[]; or
     hideToast();
     setSuccess({
       amount: total,
-      service: sel.type === 'package' ? `Поднятие в поиске / ${pkgLabel(sel.count)}` : `Поднятие по графику «${sel.snap.name}»`,
-      method: m === 'account' ? 'Личный счёт' : m === 'card' ? 'Банковская карта' : 'Оплата в терминалах',
+      service: sel.type === 'package' ? L.pkgService(sel.count) : L.scheduleService(sel.snap.name),
+      method: m === 'account' ? tt('Личный счёт') : m === 'card' ? tt('Банковская карта') : tt('Оплата в терминалах'),
     });
   };
 
@@ -104,7 +105,7 @@ export function BumpScreen({ adIds, origin, pre, active }: { adIds: number[]; or
         <div className="w-[15px]" />
         <div className="flex items-center gap-[10px]">
           {I.bump(15)}
-          <p className="font-medium text-[16px]">Поднять объявление</p>
+          <p className="font-medium text-[16px]">{tt("Поднять объявление")}</p>
         </div>
         <button className="h-[60px] flex items-center" onClick={() => back()}>
           {I.close()}
@@ -112,11 +113,11 @@ export function BumpScreen({ adIds, origin, pre, active }: { adIds: number[]; or
       </div>
 
       <div className="bg-white rounded-[21px] px-[15px] py-[20px]">
-        <p className="text-[15px] leading-[normal]">Объявление поднимется на первое место среди всех объявлений и в результатах поиска.</p>
+        <p className="text-[15px] leading-[normal]">{tt("Объявление поднимется на первое место среди всех объявлений и в результатах поиска.")}</p>
       </div>
 
       <div className="bg-white rounded-[21px] px-[15px] py-[20px] flex flex-col gap-[13px]">
-        <p className="font-medium text-[18px] leading-[normal] py-[5px]">Срок услуги</p>
+        <p className="font-medium text-[18px] leading-[normal] py-[5px]">{tt("Срок услуги")}</p>
         <div className="flex flex-col">
           {PACKAGES.map((p) => (
             <button key={p.count} className="h-[44px] flex items-center gap-[15px] text-left" onClick={() => setSel({ type: 'package', count: p.count })}>
@@ -144,7 +145,7 @@ export function BumpScreen({ adIds, origin, pre, active }: { adIds: number[]; or
                       setChooser(true);
                     }}
                   >
-                    Сменить
+                    {tt("Сменить")}
                   </button>
                 </div>
                 <span className="text-[15px] leading-[18px]">{timesText(rs.snap.times, rs.snap.preset)}</span>
@@ -156,27 +157,27 @@ export function BumpScreen({ adIds, origin, pre, active }: { adIds: number[]; or
           ) : (
             <button className="h-[44px] flex items-center gap-[17px]" onClick={() => push({ name: 'form', mode: 'modal' })}>
               {I.plus()}
-              <span className="text-[15px] text-[#4c88f9]">Создать график</span>
-              <span className="bg-[#3db460] h-[21px] px-[10px] rounded-[100px] text-[12px] text-white flex items-center">Новинка</span>
+              <span className="text-[15px] text-[#4c88f9]">{tt("Создать график")}</span>
+              <span className="bg-[#3db460] h-[21px] px-[10px] rounded-[100px] text-[12px] text-white flex items-center">{tt("Новинка")}</span>
             </button>
           )}
 
           {late.length > 0 && (
             <div className="bg-[#fff9e8] rounded-[14px] px-[15px] py-[12px] text-[14px] leading-[17px]">
-              Сейчас {NOW_TIME}, поэтому поднятия в {listRu(late)} пройдут завтра.
+              {L.late(NOW_TIME, late)}
             </div>
           )}
         </div>
       </div>
 
       <div className="bg-white rounded-[21px] px-[15px] py-[20px] flex flex-col gap-[10px]">
-        <p className="font-medium text-[18px] leading-[normal] py-[5px]">Способ оплаты</p>
+        <p className="font-medium text-[18px] leading-[normal] py-[5px]">{tt("Способ оплаты")}</p>
         <div className="flex flex-col">
           {(
             [
-              ['account', `Личный счёт (${money(data.balance)} ₼)`],
-              ['card', 'Банковская карта'],
-              ['terminal', 'Оплата в терминалах'],
+              ['account', L.account(money(data.balance))],
+              ['card', tt('Банковская карта')],
+              ['terminal', tt('Оплата в терминалах')],
             ] as [Method, string][]
           )
             .filter(([k]) => !multi || k === 'account')
@@ -191,13 +192,12 @@ export function BumpScreen({ adIds, origin, pre, active }: { adIds: number[]; or
 
       <div className="px-[10px] py-[15px]">
         <p className="text-[12px] text-[#8d94ad] leading-[14px]">
-          Нажимая кнопку «Оплатить», вы подтверждаете согласие с <span className="text-[#4c88f9]">Пользовательским соглашением</span> и{' '}
-          <span className="text-[#4c88f9]">Офертой</span> Tap.az
+          {(() => { const p = L.legal(); return (<>{p[0]}<span className="text-[#4c88f9]">{p[1]}</span>{p[2]}<span className="text-[#4c88f9]">{p[3]}</span>{p[4]}</>); })()}
         </p>
       </div>
 
       <BottomBar white>
-        <Button onClick={pay}>Оплатить</Button>
+        <Button onClick={pay}>{tt("Оплатить")}</Button>
       </BottomBar>
 
       {active && chooser && (
@@ -217,11 +217,11 @@ export function BumpScreen({ adIds, origin, pre, active }: { adIds: number[]; or
       )}
 
       {active && noMoney && (
-        <Popup title="Внимание!" text="На вашем Личном счёте нет достаточной суммы. Пожалуйста, пополните баланс.">
+        <Popup title={tt("Внимание!")} text={tt("На вашем Личном счёте нет достаточной суммы. Пожалуйста, пополните баланс.")}>
           <Button kind="outline" onClick={() => setNoMoney(false)}>
-            Отмена
+            {tt("Отмена")}
           </Button>
-          <Button onClick={() => setNoMoney(false)}>Пополнить</Button>
+          <Button onClick={() => setNoMoney(false)}>{tt("Пополнить")}</Button>
         </Popup>
       )}
 
@@ -237,7 +237,7 @@ function ScheduleChooser({ current, onClose, onPick, onNew }: { current: string 
   const list = data.schedules;
   return (
     <Sheet
-      title="Выберите график"
+      title={tt("Выберите график")}
       onClose={onClose}
       footer={
         <div className="px-[15px] pt-[10px] pb-[20px]">
@@ -248,7 +248,7 @@ function ScheduleChooser({ current, onClose, onPick, onNew }: { current: string 
               else onClose();
             }}
           >
-            Выбрать
+            {tt("Выбрать")}
           </Button>
         </div>
       }
@@ -278,7 +278,7 @@ function ScheduleChooser({ current, onClose, onPick, onNew }: { current: string 
         })}
         {list.length < MAX_SCHEDULES && (
           <button className="py-[12px] text-left text-[15px] text-[#4c88f9] self-start" onClick={onNew}>
-            + Новый график
+            {tt("+ Новый график")}
           </button>
         )}
       </div>
@@ -295,25 +295,25 @@ function SuccessPopup({ amount, service, method, onOk }: { amount: number; servi
         <div className="bg-white rounded-[14px] w-full flex flex-col items-center gap-[20px] pt-[25px] px-[20px] pb-[20px] anim-pop">
           <img alt="Tap.az" src="fa/logo-tapaz.svg" className="w-[60px] h-[18px]" />
           <img alt="" src="fa/success.svg" className="size-[50px]" />
-          <p className="font-medium text-[18px] text-[#3db460] leading-[normal]">Оплата успешно выполнена</p>
+          <p className="font-medium text-[18px] text-[#3db460] leading-[normal]">{tt("Оплата успешно выполнена")}</p>
           <p className="font-bold text-[24px] leading-[normal]">{money(amount)} AZN</p>
           <div className="bg-[#f6f7fa] rounded-[14px] w-full px-[15px] py-[25px] flex flex-col gap-[18px] text-[15px] leading-[18px]">
             <div className="flex">
-              <span className="w-1/2 text-[#8d94ad]">Дата платежа</span>
+              <span className="w-1/2 text-[#8d94ad]">{tt("Дата платежа")}</span>
               <span className="w-1/2 text-right">{todayStr()}</span>
             </div>
             <div className="flex">
-              <span className="w-1/2 text-[#8d94ad]">Услуга</span>
+              <span className="w-1/2 text-[#8d94ad]">{tt("Услуга")}</span>
               <span className="w-1/2 text-right">{service}</span>
             </div>
             <div className="flex">
-              <span className="w-1/2 text-[#8d94ad]">Способ оплаты</span>
+              <span className="w-1/2 text-[#8d94ad]">{tt("Способ оплаты")}</span>
               <span className="w-1/2 text-right">{method}</span>
             </div>
           </div>
           <div className="w-full flex flex-col gap-[10px]">
-            <Button onClick={onOk}>Понятно</Button>
-            <Button kind="light">История операций</Button>
+            <Button onClick={onOk}>{tt("Понятно")}</Button>
+            <Button kind="light">{tt("История операций")}</Button>
           </div>
         </div>
       </div>

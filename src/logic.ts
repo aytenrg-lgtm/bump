@@ -1,4 +1,5 @@
 import { PACKAGES, PRESETS, NOW_TIME, type PresetKey } from './data';
+import { L, tt } from './i18n';
 
 /** Цена графика. Формула не подтверждена продуктом — см. открытые вопросы.
  *  До 30 поднятий — линейная интерполяция между пакетами 3/9/15/30;
@@ -33,8 +34,8 @@ export function plural(n: number, one: string, few: string, many: string) {
   if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
   return many;
 }
-export const daysLabel = (n: number) => `${n} ${plural(n, 'день', 'дня', 'дней')}`;
-export const bumpsLabel = (n: number) => `${n} ${plural(n, 'поднятие', 'поднятия', 'поднятий')}`;
+export const daysLabel = (n: number) => L.days(n, `${n} ${plural(n, 'день', 'дня', 'дней')}`);
+export const bumpsLabel = (n: number) => L.bumps(n, `${n} ${plural(n, 'поднятие', 'поднятия', 'поднятий')}`);
 export const adsDative = (n: number) => `${n} ${plural(n, 'объявлению', 'объявлениям', 'объявлениям')}`;
 
 export const sortTimes = (t: string[]) => [...t].sort();
@@ -44,7 +45,7 @@ export const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(
 export function timesText(times: string[], preset: PresetKey | null | undefined) {
   if (preset) {
     const p = PRESETS.find((x) => x.key === preset);
-    if (p && p.times.join() === sortTimes(times).join()) return p.summary;
+    if (p && p.times.join() === sortTimes(times).join()) return tt(p.summary);
   }
   return sortTimes(times).join(', ');
 }
@@ -63,7 +64,7 @@ export function listRu(items: string[]) {
 export function nextBump(times: string[]) {
   const s = sortTimes(times);
   const next = s.find((t) => toMin(t) > toMin(NOW_TIME));
-  return next ? `Сегодня, ${next}` : `Завтра, ${s[0]}`;
+  return next ? L.today(next) : L.tomorrow(s[0]);
 }
 
 export function todayStr(d = new Date()) {
@@ -71,5 +72,5 @@ export function todayStr(d = new Date()) {
   return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
 }
 
-export const ordinal = (i: number) => `${i}-е поднятие`;
-export const ordinalGen = (i: number) => `Время ${i}-го поднятия`;
+export const ordinal = (i: number) => L.ordinal(i);
+export const ordinalGen = (i: number) => L.pickerTitle(i);

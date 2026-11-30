@@ -12,7 +12,7 @@ const SHOP_CARDS: Record<string, number> = {
 
 /** 5.1 · Страница объявления по шаблону макета. */
 export function AdScreen({ adId }: { adId: number }) {
-  const { data, push, back, stack } = useStore();
+  const { data, push, back, stack, lang, setLang } = useStore();
   const ad = ADS.find((a) => a.id === adId)!;
   const active = activeScheduleFor(adId, data.applications);
 
@@ -21,6 +21,7 @@ export function AdScreen({ adId }: { adId: number }) {
     // Исключение для сценария: логотип tap.az ведёт в кабинет
     'I33328:13922;6262:51420': () => back(stack.length - 1),
     '33328:13936': () => push({ name: 'history', adId }),
+    'lang-switch': () => setLang(lang === 'az' ? 'ru' : 'az'),
     'I33328:13947;21653:265979': () => push({ name: 'bump', adIds: [adId], origin: 'ad' }),
   };
   Object.entries(SHOP_CARDS).forEach(([id, n]) => {
@@ -32,7 +33,14 @@ export function AdScreen({ adId }: { adId: number }) {
   if (!ad.color) hide.push('33328:13963');
 
   return (
-    <GenWrap scope={`ad${adId}`} on={on} hide={hide}>
+    <GenWrap
+      scope={`ad${adId}`}
+      on={on}
+      hide={hide}
+      css={`& [data-name="Breadcrumb"]{width:auto!important}
+& [data-name="Service name"]{width:auto!important;display:flex!important;gap:5px;align-items:center}
+& [data-name="Service name"] > *{position:relative!important;left:auto!important;top:auto!important}`}
+    >
       <AdPage
         tx={{
           '33328:13931': ad.price,

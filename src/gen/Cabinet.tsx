@@ -1,5 +1,6 @@
 // @ts-nocheck
 /* Сгенерировано из Figma (get_design_context) и адаптировано. */
+import { tt, isAz } from "../i18n";
 const assetPathPrefix = "https://www.figma.com/api/mcp/asset/7d77c90e-36c7-4435-bfe4-d42fee15bea8";
 const imgCombinedShape = `fa/e4361.svg`;
 const imgDividerLine = `fa/67076.svg`;
@@ -49,7 +50,7 @@ function IconsTabBar({ className, selected = "Yes", type = "Home" }: IconsTabBar
         <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgCombinedShape} />
       </div>
       <p className="[word-break:break-word] absolute bg-clip-text font-normal font-normal leading-[normal] left-0 right-0 text-[8px] text-[transparent] text-center top-[calc(50%+7.5px)] uppercase" data-node-id="237:25108" style={{ fontVariationSettings: '"wdth" 100', backgroundImage: "linear-gradient(170.53767779197437deg, rgb(254, 87, 34) 0%, rgb(254, 86, 49) 52.908%, rgb(254, 84, 73) 83.294%, rgb(254, 97, 104) 100%)" }}>
-        Главная
+        {tt("Главная")}
       </p>
     </div>
   );
@@ -60,22 +61,22 @@ function Footer({ className }: { className?: string }) {
     <div className={className || "bg-white border-[#eaebf2] border-solid border-t content-stretch flex flex-col gap-[20px] items-center justify-center pb-[25px] pt-[20px] px-[15px] relative w-[375px]"} data-node-id="38:20131" data-name="Footer">
       <div className="[word-break:break-word] content-stretch flex flex-col font-normal gap-[15px] items-start leading-[0] not-italic relative shrink-0 text-[#8d94ad] text-[14px] w-full whitespace-nowrap" data-node-id="38:20013" data-name="Menu links">
         <div className="flex flex-col justify-center relative shrink-0" data-node-id="38:20014">
-          <p className="leading-[normal]">Помощь</p>
+          <p className="leading-[normal]">{tt("Помощь")}</p>
         </div>
         <div className="flex flex-col justify-center relative shrink-0" data-node-id="38:20015">
-          <p className="leading-[normal]">О проекте</p>
+          <p className="leading-[normal]">{tt("О проекте")}</p>
         </div>
         <div className="flex flex-col justify-center relative shrink-0" data-node-id="38:20016">
-          <p className="leading-[normal]">Правила размещения</p>
+          <p className="leading-[normal]">{tt("Правила размещения")}</p>
         </div>
         <div className="flex flex-col justify-center relative shrink-0" data-node-id="38:20017">
-          <p className="leading-[normal]">Пользовательское соглашение</p>
+          <p className="leading-[normal]">{tt("Пользовательское соглашение")}</p>
         </div>
         <div className="flex flex-col justify-center relative shrink-0" data-node-id="38:20018">
-          <p className="leading-[normal]">Политика конфиденциальности</p>
+          <p className="leading-[normal]">{tt("Политика конфиденциальности")}</p>
         </div>
         <div className="flex flex-col justify-center relative shrink-0" data-node-id="38:20019">
-          <p className="leading-[normal]">Договор публичной оферты</p>
+          <p className="leading-[normal]">{tt("Договор публичной оферты")}</p>
         </div>
       </div>
       <div className="h-px relative shrink-0 w-[345px]" data-node-id="38:20020" data-name="Divider line">
@@ -110,7 +111,7 @@ function Footer({ className }: { className?: string }) {
               </div>
             </div>
             <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] not-italic relative self-stretch shrink-0 text-[#8d94ad] text-[14px] w-[96px]" data-node-id="38:20043">
-              <p className="leading-[normal]">Azərbaycan dili</p>
+              <p className="leading-[normal]" data-node-id="lang-switch">{tt("Azərbaycan dili")}</p>
             </div>
           </div>
         </div>
@@ -120,7 +121,7 @@ function Footer({ className }: { className?: string }) {
       </div>
       <div className="[word-break:break-word] content-stretch flex flex-col font-normal gap-[20px] items-start leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[12px]" data-node-id="38:20045" data-name="Block">
         <p className="min-w-full relative shrink-0 w-[min-content]" data-node-id="38:20046">
-          Администрация сайта не несет ответственности за содержание рекламных баннеров и размещенных объявлений.
+          {tt("Администрация сайта не несет ответственности за содержание рекламных баннеров и размещенных объявлений.")}
         </p>
         <p className="relative shrink-0 w-[345px]" data-node-id="38:20047">
           © 2008-2026 Digital Classifieds MMC. VÖEN: 1405631661
@@ -172,23 +173,23 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
             <div className="content-stretch flex gap-[9px] items-start relative shrink-0 w-full" data-node-id="33217:18823">
               <div className="bg-[#f6f7fa] content-stretch flex flex-[1_0_0] flex-col gap-[10px] items-start min-w-px p-[15px] relative rounded-[20px]" data-node-id="33217:18824" data-name="Account Summary">
                 <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0 w-full" data-node-id="33217:18825" data-name="Account Details">
-                  <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[14px] w-[110px]" data-node-id="33217:18826">{tx["33217:18826"] ?? "Личный счёт"}</p>
+                  <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[14px] w-[110px]" data-node-id="33217:18826">{tx["33217:18826"] ?? tt("Личный счёт")}</p>
                   <p className="[word-break:break-word] font-medium leading-[normal] not-italic relative shrink-0 text-[#212c3a] text-[18px] whitespace-nowrap" data-node-id="33217:18827">{tx["33217:18827"] ?? "1980,90 ₼"}</p>
                   <div className="absolute right-0 size-[20px] top-0" data-node-id="33217:18828" data-name="chevron">
                     <img alt="" className="absolute block inset-0 max-w-none size-full" src={img["imgChevron"] ?? imgChevron} />
                   </div>
                 </div>
                 <div className="bg-[#4c88f9] content-stretch flex h-[40px] items-center justify-center px-[15px] relative rounded-[14px] shrink-0 w-full" data-node-id="33217:18830" data-name="Buttons/Main">
-                  <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[15px] text-center text-white whitespace-nowrap" data-node-id="I33217:18830;7762:301171">{tx["I33217:18830;7762:301171"] ?? "Пополнить"}</p>
+                  <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[15px] text-center text-white whitespace-nowrap" data-node-id="I33217:18830;7762:301171">{tx["I33217:18830;7762:301171"] ?? tt("Пополнить")}</p>
                 </div>
               </div>
               <div className="[word-break:break-word] bg-[#f6f7fa] content-stretch flex flex-[1_0_0] flex-col items-start justify-between min-w-px not-italic p-[15px] relative rounded-[20px] self-stretch" data-node-id="33217:18831" data-name="Account Summary">
                 <div className="content-stretch flex flex-col gap-[4px] items-start justify-center leading-[normal] relative shrink-0 w-full" data-node-id="33217:18832" data-name="Account Details">
-                  <p className="font-normal min-w-full relative shrink-0 text-[#8d94ad] text-[14px] w-[min-content]" data-node-id="33217:18833">{tx["33217:18833"] ?? "Баланс объявлений"}</p>
+                  <p className="font-normal min-w-full relative shrink-0 text-[#8d94ad] text-[14px] w-[min-content]" data-node-id="33217:18833">{tx["33217:18833"] ?? tt("Баланс объявлений")}</p>
                   <p className="font-medium relative shrink-0 text-[#212c3a] text-[18px] whitespace-nowrap" data-node-id="33217:18834">{tx["33217:18834"] ?? "1000"}</p>
                 </div>
                 <div className="flex flex-col font-normal justify-center leading-[0] relative shrink-0 text-[#8d94ad] text-[12px] w-full" data-node-id="33217:18835">
-                  <p className="leading-[normal]">{tx["33217:18835"] ?? "Остаток объявлений в рамках пакета."}</p>
+                  <p className="leading-[normal]">{tx["33217:18835"] ?? tt("Остаток объявлений в рамках пакета.")}</p>
                 </div>
               </div>
             </div>
@@ -201,13 +202,13 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                   </div>
                 </div>
                 <div className="[word-break:break-word] content-stretch flex items-center justify-between leading-[normal] not-italic relative shrink-0 text-[14px] w-full whitespace-nowrap" data-node-id="I33217:18836;22806:32885" data-name="Package footer">
-                  <p className="font-normal relative shrink-0 text-[#8d94ad]" data-node-id="I33217:18836;22806:32886">{tx["I33217:18836;22806:32886"] ?? "Срок окончания пакета"}</p>
+                  <p className="font-normal relative shrink-0 text-[#8d94ad]" data-node-id="I33217:18836;22806:32886">{tx["I33217:18836;22806:32886"] ?? tt("Срок окончания пакета")}</p>
                   <p className="font-medium relative shrink-0 text-[#212c3a]" data-node-id="I33217:18836;22806:32887">{tx["I33217:18836;22806:32887"] ?? "29.04.2027"}</p>
                 </div>
               </div>
               <div className="bg-white border border-[#8d94ad] border-solid content-stretch flex h-[44px] items-center px-[15px] relative rounded-[14px] shrink-0 w-full" data-node-id="I33217:18836;22806:35112" data-name="Buttons/Main">
                 <div className="[word-break:break-word] flex flex-[1_0_0] flex-col font-normal justify-center leading-[0] min-w-px not-italic relative text-[#212c3a] text-[15px] text-center" data-node-id="I33217:18836;22806:35112;7762:301187">
-                  <p className="leading-[normal]">{tx["I33217:18836;22806:35112;7762:301187"] ?? "Продлить"}</p>
+                  <p className="leading-[normal]">{tx["I33217:18836;22806:35112;7762:301187"] ?? tt("Продлить")}</p>
                 </div>
               </div>
             </div>
@@ -220,10 +221,10 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                 </div>
               </div>
               <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] min-w-full not-italic relative shrink-0 text-[#212c3a] text-[12px] text-center w-[min-content]" data-node-id="33217:18972">
-                <p className="leading-[normal]">{tx["33217:18972"] ?? "График поднятий"}</p>
+                <p className="leading-[normal]">{tx["33217:18972"] ?? tt("График поднятий")}</p>
               </div>
               <button className="absolute bg-[#3db460] content-stretch cursor-pointer flex gap-[5px] h-[15px] items-start justify-center left-[11px] px-[6px] rounded-[100px] top-[38px] w-[58px]" data-node-id="33217:18975" data-name="Badge · Новинка">
-                <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[11px] text-left text-white whitespace-nowrap" data-node-id="I33217:18975;3463:103760">{tx["I33217:18975;3463:103760"] ?? "Новинка"}</p>
+                <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[11px] text-left text-white whitespace-nowrap" data-node-id="I33217:18975;3463:103760">{tx["I33217:18975;3463:103760"] ?? tt("Новинка")}</p>
               </button>
             </div>
             <div className="content-stretch drop-shadow-[0px_5px_6px_rgba(0,0,0,0.05)] flex flex-col items-center justify-center relative shrink-0 w-[75px]" data-node-id="33217:18838" data-name="Component">
@@ -236,7 +237,7 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                   </div>
                 </div>
                 <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#212c3a] text-[12px] text-center w-[65px]" data-node-id="33217:18842">
-                  <p className="leading-[normal]">{tx["33217:18842"] ?? "Бизнес"}</p>
+                  <p className="leading-[normal]">{tx["33217:18842"] ?? tt("Бизнес")}</p>
                 </div>
               </div>
             </div>
@@ -251,7 +252,7 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                 </div>
               </div>
               <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] min-w-full not-italic relative shrink-0 text-[#212c3a] text-[12px] text-center w-[min-content]" data-node-id="33217:18846">
-                <p className="leading-[normal]">{tx["33217:18846"] ?? "История операций"}</p>
+                <p className="leading-[normal]">{tx["33217:18846"] ?? tt("История операций")}</p>
               </div>
             </div>
             <div className="content-stretch drop-shadow-[0px_5px_6px_rgba(0,0,0,0.05)] flex flex-col gap-[5px] items-center justify-center relative shrink-0 w-[75px]" data-node-id="33217:18851" data-name="Component">
@@ -263,7 +264,7 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                 </div>
               </div>
               <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] min-w-full not-italic relative shrink-0 text-[#212c3a] text-[12px] text-center w-[min-content]" data-node-id="33217:18862">
-                <p className="leading-[normal]">{tx["33217:18862"] ?? "Мои карты"}</p>
+                <p className="leading-[normal]">{tx["33217:18862"] ?? tt("Мои карты")}</p>
               </div>
             </div>
             <div className="content-stretch drop-shadow-[0px_5px_6px_rgba(0,0,0,0.05)] flex flex-col gap-[5px] items-center justify-center relative shrink-0 w-[75px]" data-node-id="33217:18863" data-name="Component">
@@ -273,7 +274,7 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                 </div>
               </div>
               <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] min-w-full not-italic relative shrink-0 text-[#212c3a] text-[12px] text-center w-[min-content]" data-node-id="33217:18866">
-                <p className="leading-[normal]">{tx["33217:18866"] ?? "Лимиты"}</p>
+                <p className="leading-[normal]">{tx["33217:18866"] ?? tt("Лимиты")}</p>
               </div>
             </div>
           </div>
@@ -282,7 +283,7 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
       <div className="bg-white content-stretch flex flex-col gap-[20px] items-start px-[15px] py-[20px] relative rounded-[21px] shrink-0 w-full" data-node-id="33217:18867" data-name="Container">
         <div className="content-stretch flex gap-[5px] items-center py-[10px] relative shrink-0 w-full" data-node-id="33217:18868" data-name="text">
           <div className="[word-break:break-word] flex flex-[1_0_0] flex-col font-medium justify-center leading-[0] min-w-px not-italic relative text-[#212c3a] text-[18px]" data-node-id="33217:18869">
-            <p className="leading-[normal]">{tx["33217:18869"] ?? "Мои объявления"}</p>
+            <p className="leading-[normal]">{tx["33217:18869"] ?? tt("Мои объявления")}</p>
           </div>
           <div className="content-stretch flex gap-[8px] items-center justify-center relative shrink-0" data-node-id="33217:18870" data-name="button-advertise">
             <div className="relative shrink-0 size-[20px]" data-node-id="I33217:18870;20509:261513">
@@ -293,28 +294,28 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
               </div>
             </div>
             <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#4c88f9] text-[15px] text-center whitespace-nowrap" data-node-id="I33217:18870;20509:261518">
-              <p className="leading-[normal]">{tx["I33217:18870;20509:261518"] ?? "Рекламировать"}</p>
+              <p className="leading-[normal]">{tx["I33217:18870;20509:261518"] ?? tt("Рекламировать")}</p>
             </div>
           </div>
         </div>
         <div className="content-stretch cursor-pointer flex gap-[10px] items-center relative shrink-0 w-full" data-node-id="33217:18874" data-name="Container">
           <button className="bg-[#ff4f08] content-stretch flex gap-[5px] h-[40px] items-center justify-center p-[15px] relative rounded-[100px] shrink-0" data-node-id="33217:18875" data-name="Chips interactive">
-            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[15px] text-left text-white whitespace-nowrap" data-node-id="I33217:18875;3463:103763">{tx["I33217:18875;3463:103763"] ?? "На сайте (8)"}</p>
+            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[15px] text-left text-white whitespace-nowrap" data-node-id="I33217:18875;3463:103763">{tx["I33217:18875;3463:103763"] ?? tt("На сайте (8)")}</p>
           </button>
           <button className="bg-[#f6f7fa] content-stretch flex gap-[5px] h-[40px] items-center justify-center p-[15px] relative rounded-[100px] shrink-0" data-node-id="33217:18876" data-name="Chips interactive">
-            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#212c3a] text-[15px] text-left whitespace-nowrap" data-node-id="I33217:18876;3463:103760">{tx["I33217:18876;3463:103760"] ?? "Ожидают оплаты (0)"}</p>
+            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#212c3a] text-[15px] text-left whitespace-nowrap" data-node-id="I33217:18876;3463:103760">{tx["I33217:18876;3463:103760"] ?? tt("Ожидают оплаты (0)")}</p>
           </button>
           <button className="bg-[#f6f7fa] content-stretch flex gap-[5px] h-[40px] items-center justify-center p-[15px] relative rounded-[100px] shrink-0" data-node-id="33217:18877" data-name="Chips interactive">
-            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#212c3a] text-[15px] text-left whitespace-nowrap" data-node-id="I33217:18877;3463:103760">{tx["I33217:18877;3463:103760"] ?? "Истекшие (0)"}</p>
+            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#212c3a] text-[15px] text-left whitespace-nowrap" data-node-id="I33217:18877;3463:103760">{tx["I33217:18877;3463:103760"] ?? tt("Истекшие (0)")}</p>
           </button>
           <button className="bg-[#f6f7fa] content-stretch flex gap-[5px] h-[40px] items-center justify-center p-[15px] relative rounded-[100px] shrink-0" data-node-id="33217:18878" data-name="Chips interactive">
-            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#212c3a] text-[15px] text-left whitespace-nowrap" data-node-id="I33217:18878;3463:103760">{tx["I33217:18878;3463:103760"] ?? "На проверке (0)"}</p>
+            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#212c3a] text-[15px] text-left whitespace-nowrap" data-node-id="I33217:18878;3463:103760">{tx["I33217:18878;3463:103760"] ?? tt("На проверке (0)")}</p>
           </button>
           <button className="bg-[#f6f7fa] content-stretch flex gap-[5px] h-[40px] items-center justify-center p-[15px] relative rounded-[100px] shrink-0" data-node-id="33217:18879" data-name="Chips interactive">
-            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#212c3a] text-[15px] text-left whitespace-nowrap" data-node-id="I33217:18879;3463:103760">{tx["I33217:18879;3463:103760"] ?? "Отклоненные (0)"}</p>
+            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#212c3a] text-[15px] text-left whitespace-nowrap" data-node-id="I33217:18879;3463:103760">{tx["I33217:18879;3463:103760"] ?? tt("Отклоненные (0)")}</p>
           </button>
           <button className="bg-[#f6f7fa] content-stretch flex gap-[5px] h-[40px] items-center justify-center p-[15px] relative rounded-[100px] shrink-0" data-node-id="33217:18880" data-name="Chips interactive">
-            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#212c3a] text-[15px] text-left whitespace-nowrap" data-node-id="I33217:18880;3463:103760">{tx["I33217:18880;3463:103760"] ?? "Архив (0)"}</p>
+            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#212c3a] text-[15px] text-left whitespace-nowrap" data-node-id="I33217:18880;3463:103760">{tx["I33217:18880;3463:103760"] ?? tt("Архив (0)")}</p>
           </button>
         </div>
         <div className="content-start cursor-pointer flex flex-wrap gap-y-[20px] items-start justify-between relative shrink-0 w-full" data-node-id="33217:18881" data-name="cards">
@@ -334,13 +335,13 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                 <p className="[word-break:break-word] font-normal h-[34px] leading-[normal] not-italic overflow-hidden relative shrink-0 text-[#212c3a] text-[14px] text-ellipsis w-full" data-node-id="I33217:18882;22573:429694">{tx["I33217:18882;22573:429694"] ?? "Apple iPhone 18 Pro Max, 256 GB"}</p>
               </div>
               <div className="content-stretch flex gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="I33217:18882;22573:429695" data-name="Desk/Text/Published date">
-                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18882;22573:429696">{tx["I33217:18882;22573:429696"] ?? "Баку, сегодня 13:09"}</p>
+                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18882;22573:429696">{tx["I33217:18882;22573:429696"] ?? tt("Баку, сегодня 13:09")}</p>
               </div>
             </div>
             <div className="content-stretch flex gap-[3px] items-start relative shrink-0 w-full" data-node-id="I33217:18882;22573:429701" data-name="Button">
               <div className="bg-[#dae8ff] content-stretch flex flex-[1_0_0] h-[40px] items-center justify-center min-w-px px-[15px] relative rounded-[14px]" data-node-id="I33217:18882;22573:429702" data-name="Buttons/Main">
                 <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#4c88f9] text-[14px] text-center whitespace-nowrap" data-node-id="I33217:18882;22573:429702;7762:301187">
-                  <p className="leading-[normal]">{tx["I33217:18882;22573:429702;7762:301187"] ?? "Рекламировать"}</p>
+                  <p className="leading-[normal]">{tx["I33217:18882;22573:429702;7762:301187"] ?? tt("Рекламировать")}</p>
                 </div>
               </div>
               <div className="content-stretch flex flex-col gap-[5px] items-end overflow-clip relative rounded-[14px] shrink-0 size-[40px]" data-node-id="I33217:18882;22573:429703" data-name="collection-dropdown">
@@ -368,13 +369,13 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                 <p className="[word-break:break-word] font-normal h-[34px] leading-[normal] not-italic overflow-hidden relative shrink-0 text-[#212c3a] text-[14px] text-ellipsis w-full" data-node-id="I33217:18883;22573:429694">{tx["I33217:18883;22573:429694"] ?? "Apple iPhone 18 Pro, 256 GB"}</p>
               </div>
               <div className="content-stretch flex gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="I33217:18883;22573:429695" data-name="Desk/Text/Published date">
-                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18883;22573:429696">{tx["I33217:18883;22573:429696"] ?? "Баку, сегодня 13:09"}</p>
+                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18883;22573:429696">{tx["I33217:18883;22573:429696"] ?? tt("Баку, сегодня 13:09")}</p>
               </div>
             </div>
             <div className="content-stretch flex gap-[3px] items-start relative shrink-0 w-full" data-node-id="I33217:18883;22573:429701" data-name="Button">
               <div className="bg-[#dae8ff] content-stretch flex flex-[1_0_0] h-[40px] items-center justify-center min-w-px px-[15px] relative rounded-[14px]" data-node-id="I33217:18883;22573:429702" data-name="Buttons/Main">
                 <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#4c88f9] text-[14px] text-center whitespace-nowrap" data-node-id="I33217:18883;22573:429702;7762:301187">
-                  <p className="leading-[normal]">{tx["I33217:18883;22573:429702;7762:301187"] ?? "Рекламировать"}</p>
+                  <p className="leading-[normal]">{tx["I33217:18883;22573:429702;7762:301187"] ?? tt("Рекламировать")}</p>
                 </div>
               </div>
               <div className="content-stretch flex flex-col gap-[5px] items-end overflow-clip relative rounded-[14px] shrink-0 size-[40px]" data-node-id="I33217:18883;22573:429703" data-name="collection-dropdown">
@@ -404,13 +405,13 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                 <p className="[word-break:break-word] font-normal h-[34px] leading-[normal] not-italic overflow-hidden relative shrink-0 text-[#212c3a] text-[14px] text-ellipsis w-full" data-node-id="I33217:18884;22573:429694">{tx["I33217:18884;22573:429694"] ?? "Apple iPhone 17 Pro Max, 512 GB, Cosmic Orange"}</p>
               </div>
               <div className="content-stretch flex gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="I33217:18884;22573:429695" data-name="Desk/Text/Published date">
-                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18884;22573:429696">{tx["I33217:18884;22573:429696"] ?? "Баку, сегодня 13:09"}</p>
+                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18884;22573:429696">{tx["I33217:18884;22573:429696"] ?? tt("Баку, сегодня 13:09")}</p>
               </div>
             </div>
             <div className="content-stretch flex gap-[3px] items-start relative shrink-0 w-full" data-node-id="I33217:18884;22573:429701" data-name="Button">
               <div className="bg-[#dae8ff] content-stretch flex flex-[1_0_0] h-[40px] items-center justify-center min-w-px px-[15px] relative rounded-[14px]" data-node-id="I33217:18884;22573:429702" data-name="Buttons/Main">
                 <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#4c88f9] text-[14px] text-center whitespace-nowrap" data-node-id="I33217:18884;22573:429702;7762:301187">
-                  <p className="leading-[normal]">{tx["I33217:18884;22573:429702;7762:301187"] ?? "Рекламировать"}</p>
+                  <p className="leading-[normal]">{tx["I33217:18884;22573:429702;7762:301187"] ?? tt("Рекламировать")}</p>
                 </div>
               </div>
               <div className="content-stretch flex flex-col gap-[5px] items-end overflow-clip relative rounded-[14px] shrink-0 size-[40px]" data-node-id="I33217:18884;22573:429703" data-name="collection-dropdown">
@@ -440,13 +441,13 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                 <p className="[word-break:break-word] font-normal h-[34px] leading-[normal] not-italic overflow-hidden relative shrink-0 text-[#212c3a] text-[14px] text-ellipsis w-full" data-node-id="I33217:18885;22573:429694">{tx["I33217:18885;22573:429694"] ?? "Samsung Galaxy S26 Ultra, 512 GB"}</p>
               </div>
               <div className="content-stretch flex gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="I33217:18885;22573:429695" data-name="Desk/Text/Published date">
-                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18885;22573:429696">{tx["I33217:18885;22573:429696"] ?? "Баку, сегодня 13:09"}</p>
+                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18885;22573:429696">{tx["I33217:18885;22573:429696"] ?? tt("Баку, сегодня 13:09")}</p>
               </div>
             </div>
             <div className="content-stretch flex gap-[3px] items-start relative shrink-0 w-full" data-node-id="I33217:18885;22573:429701" data-name="Button">
               <div className="bg-[#dae8ff] content-stretch flex flex-[1_0_0] h-[40px] items-center justify-center min-w-px px-[15px] relative rounded-[14px]" data-node-id="I33217:18885;22573:429702" data-name="Buttons/Main">
                 <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#4c88f9] text-[14px] text-center whitespace-nowrap" data-node-id="I33217:18885;22573:429702;7762:301187">
-                  <p className="leading-[normal]">{tx["I33217:18885;22573:429702;7762:301187"] ?? "Рекламировать"}</p>
+                  <p className="leading-[normal]">{tx["I33217:18885;22573:429702;7762:301187"] ?? tt("Рекламировать")}</p>
                 </div>
               </div>
               <div className="content-stretch flex flex-col gap-[5px] items-end overflow-clip relative rounded-[14px] shrink-0 size-[40px]" data-node-id="I33217:18885;22573:429703" data-name="collection-dropdown">
@@ -476,13 +477,13 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                 <p className="[word-break:break-word] font-normal h-[34px] leading-[normal] not-italic overflow-hidden relative shrink-0 text-[#212c3a] text-[14px] text-ellipsis w-full" data-node-id="I33217:18886;22573:429694">{tx["I33217:18886;22573:429694"] ?? "Apple iPhone Air, 256 GB, Sky Blue"}</p>
               </div>
               <div className="content-stretch flex gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="I33217:18886;22573:429695" data-name="Desk/Text/Published date">
-                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18886;22573:429696">{tx["I33217:18886;22573:429696"] ?? "Баку, сегодня 13:09"}</p>
+                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18886;22573:429696">{tx["I33217:18886;22573:429696"] ?? tt("Баку, сегодня 13:09")}</p>
               </div>
             </div>
             <div className="content-stretch flex gap-[3px] items-start relative shrink-0 w-full" data-node-id="I33217:18886;22573:429701" data-name="Button">
               <div className="bg-[#dae8ff] content-stretch flex flex-[1_0_0] h-[40px] items-center justify-center min-w-px px-[15px] relative rounded-[14px]" data-node-id="I33217:18886;22573:429702" data-name="Buttons/Main">
                 <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#4c88f9] text-[14px] text-center whitespace-nowrap" data-node-id="I33217:18886;22573:429702;7762:301187">
-                  <p className="leading-[normal]">{tx["I33217:18886;22573:429702;7762:301187"] ?? "Рекламировать"}</p>
+                  <p className="leading-[normal]">{tx["I33217:18886;22573:429702;7762:301187"] ?? tt("Рекламировать")}</p>
                 </div>
               </div>
               <div className="content-stretch flex flex-col gap-[5px] items-end overflow-clip relative rounded-[14px] shrink-0 size-[40px]" data-node-id="I33217:18886;22573:429703" data-name="collection-dropdown">
@@ -512,13 +513,13 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                 <p className="[word-break:break-word] font-normal h-[34px] leading-[normal] not-italic overflow-hidden relative shrink-0 text-[#212c3a] text-[14px] text-ellipsis w-full" data-node-id="I33217:18887;22573:429694">{tx["I33217:18887;22573:429694"] ?? "Apple iPhone 17, 256 GB, Lavender"}</p>
               </div>
               <div className="content-stretch flex gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="I33217:18887;22573:429695" data-name="Desk/Text/Published date">
-                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18887;22573:429696">{tx["I33217:18887;22573:429696"] ?? "Баку, сегодня 13:09"}</p>
+                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18887;22573:429696">{tx["I33217:18887;22573:429696"] ?? tt("Баку, сегодня 13:09")}</p>
               </div>
             </div>
             <div className="content-stretch flex gap-[3px] items-start relative shrink-0 w-full" data-node-id="I33217:18887;22573:429701" data-name="Button">
               <div className="bg-[#dae8ff] content-stretch flex flex-[1_0_0] h-[40px] items-center justify-center min-w-px px-[15px] relative rounded-[14px]" data-node-id="I33217:18887;22573:429702" data-name="Buttons/Main">
                 <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#4c88f9] text-[14px] text-center whitespace-nowrap" data-node-id="I33217:18887;22573:429702;7762:301187">
-                  <p className="leading-[normal]">{tx["I33217:18887;22573:429702;7762:301187"] ?? "Рекламировать"}</p>
+                  <p className="leading-[normal]">{tx["I33217:18887;22573:429702;7762:301187"] ?? tt("Рекламировать")}</p>
                 </div>
               </div>
               <div className="content-stretch flex flex-col gap-[5px] items-end overflow-clip relative rounded-[14px] shrink-0 size-[40px]" data-node-id="I33217:18887;22573:429703" data-name="collection-dropdown">
@@ -546,13 +547,13 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                 <p className="[word-break:break-word] font-normal h-[34px] leading-[normal] not-italic overflow-hidden relative shrink-0 text-[#212c3a] text-[14px] text-ellipsis w-full" data-node-id="I33217:18888;22573:429694">{tx["I33217:18888;22573:429694"] ?? "Samsung Galaxy Z Fold7, 512 GB"}</p>
               </div>
               <div className="content-stretch flex gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="I33217:18888;22573:429695" data-name="Desk/Text/Published date">
-                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18888;22573:429696">{tx["I33217:18888;22573:429696"] ?? "Баку, сегодня 13:09"}</p>
+                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18888;22573:429696">{tx["I33217:18888;22573:429696"] ?? tt("Баку, сегодня 13:09")}</p>
               </div>
             </div>
             <div className="content-stretch flex gap-[3px] items-start relative shrink-0 w-full" data-node-id="I33217:18888;22573:429701" data-name="Button">
               <div className="bg-[#dae8ff] content-stretch flex flex-[1_0_0] h-[40px] items-center justify-center min-w-px px-[15px] relative rounded-[14px]" data-node-id="I33217:18888;22573:429702" data-name="Buttons/Main">
                 <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#4c88f9] text-[14px] text-center whitespace-nowrap" data-node-id="I33217:18888;22573:429702;7762:301187">
-                  <p className="leading-[normal]">{tx["I33217:18888;22573:429702;7762:301187"] ?? "Рекламировать"}</p>
+                  <p className="leading-[normal]">{tx["I33217:18888;22573:429702;7762:301187"] ?? tt("Рекламировать")}</p>
                 </div>
               </div>
               <div className="content-stretch flex flex-col gap-[5px] items-end overflow-clip relative rounded-[14px] shrink-0 size-[40px]" data-node-id="I33217:18888;22573:429703" data-name="collection-dropdown">
@@ -582,13 +583,13 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
                 <p className="[word-break:break-word] font-normal h-[34px] leading-[normal] not-italic overflow-hidden relative shrink-0 text-[#212c3a] text-[14px] text-ellipsis w-full" data-node-id="I33217:18889;22573:429694">{tx["I33217:18889;22573:429694"] ?? "Google Pixel 10 Pro, 256 GB"}</p>
               </div>
               <div className="content-stretch flex gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="I33217:18889;22573:429695" data-name="Desk/Text/Published date">
-                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18889;22573:429696">{tx["I33217:18889;22573:429696"] ?? "Баку, сегодня 13:09"}</p>
+                <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[normal] min-w-px not-italic overflow-hidden relative text-[#8d94ad] text-[13px] text-ellipsis whitespace-nowrap" data-node-id="I33217:18889;22573:429696">{tx["I33217:18889;22573:429696"] ?? tt("Баку, сегодня 13:09")}</p>
               </div>
             </div>
             <div className="content-stretch flex gap-[3px] items-start relative shrink-0 w-full" data-node-id="I33217:18889;22573:429701" data-name="Button">
               <div className="bg-[#dae8ff] content-stretch flex flex-[1_0_0] h-[40px] items-center justify-center min-w-px px-[15px] relative rounded-[14px]" data-node-id="I33217:18889;22573:429702" data-name="Buttons/Main">
                 <div className="[word-break:break-word] flex flex-col font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#4c88f9] text-[14px] text-center whitespace-nowrap" data-node-id="I33217:18889;22573:429702;7762:301187">
-                  <p className="leading-[normal]">{tx["I33217:18889;22573:429702;7762:301187"] ?? "Рекламировать"}</p>
+                  <p className="leading-[normal]">{tx["I33217:18889;22573:429702;7762:301187"] ?? tt("Рекламировать")}</p>
                 </div>
               </div>
               <div className="content-stretch flex flex-col gap-[5px] items-end overflow-clip relative rounded-[14px] shrink-0 size-[40px]" data-node-id="I33217:18889;22573:429703" data-name="collection-dropdown">
@@ -613,12 +614,12 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
               <div className="h-[19.993px] relative shrink-0 w-[23.172px]" data-node-id="I33217:18891;8259:85274;0:14393" data-name="Path">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={img["imgPath"] ?? imgPath} />
               </div>
-              <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[8px] text-center uppercase w-[60px]" data-node-id="I33217:18891;8259:85274;0:14394">{tx["I33217:18891;8259:85274;0:14394"] ?? "Избранное"}</p>
+              <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[8px] text-center uppercase w-[60px]" data-node-id="I33217:18891;8259:85274;0:14394">{tx["I33217:18891;8259:85274;0:14394"] ?? tt("Избранное")}</p>
             </div>
           </div>
           <div className="content-stretch flex gap-[9px] items-start relative shrink-0" data-node-id="I33217:18891;8259:85275" data-name="Right">
             <div className="h-[35px] relative shrink-0 w-[60px]" data-node-id="I33217:18891;8259:85276" data-name="Icons/Tab bar/Chat">
-              <p className="[word-break:break-word] absolute font-normal leading-[normal] left-0 not-italic right-0 text-[#8d94ad] text-[8px] text-center top-[calc(50%+7.5px)] uppercase" data-node-id="I33217:18891;8259:85276;3052:54563">{tx["I33217:18891;8259:85276;3052:54563"] ?? "Сообщения"}</p>
+              <p className="[word-break:break-word] absolute font-normal leading-[normal] left-0 not-italic right-0 text-[#8d94ad] text-[8px] text-center top-[calc(50%+7.5px)] uppercase" data-node-id="I33217:18891;8259:85276;3052:54563">{tx["I33217:18891;8259:85276;3052:54563"] ?? tt("Сообщения")}</p>
               <div className="absolute inset-[0_33.33%_42.86%_33.33%]" data-node-id="I33217:18891;8259:85276;3052:54564" data-name="Combined Shape">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={img["imgCombinedShape1"] ?? imgCombinedShape1} />
               </div>
@@ -627,14 +628,14 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
               <div className="relative shrink-0 size-[19.8px]" data-node-id="I33217:18891;8259:85277;4478:62915" data-name="Shape">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={img["imgShape"] ?? imgShape} />
               </div>
-              <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[8px] text-center uppercase w-[60px]" data-node-id="I33217:18891;8259:85277;0:14401">{tx["I33217:18891;8259:85277;0:14401"] ?? "Кабинет"}</p>
+              <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[8px] text-center uppercase w-[60px]" data-node-id="I33217:18891;8259:85277;0:14401">{tx["I33217:18891;8259:85277;0:14401"] ?? tt("Кабинет")}</p>
             </div>
           </div>
           <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col gap-[5px] items-center justify-center left-[calc(50%-0.5px)] px-[7px] top-[calc(50%-12px)] w-[60px]" data-node-id="I33217:18891;8259:85278" data-name="Icons/Tab bar - new listing">
             <div className="relative shrink-0 size-[45px]" data-node-id="I33217:18891;8259:85278;2795:49322" data-name="plus-5">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={img["imgPlus5"] ?? imgPlus5} />
             </div>
-            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[8px] text-center uppercase whitespace-nowrap" data-node-id="I33217:18891;8259:85278;2795:49325">{tx["I33217:18891;8259:85278;2795:49325"] ?? "добавить"}</p>
+            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[8px] text-center uppercase whitespace-nowrap" data-node-id="I33217:18891;8259:85278;2795:49325">{tx["I33217:18891;8259:85278;2795:49325"] ?? tt("добавить")}</p>
           </div>
         </div>
         <div className="bg-white h-[34px] relative shrink-0 w-[375px]" data-node-id="I33217:18891;8259:85279" data-name="iPhone X Home indicator">
@@ -649,12 +650,12 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
               <div className="h-[19.993px] relative shrink-0 w-[23.172px]" data-node-id="I33217:18892;8259:85274;0:14393" data-name="Path">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={img["imgPath"] ?? imgPath} />
               </div>
-              <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[8px] text-center uppercase w-[60px]" data-node-id="I33217:18892;8259:85274;0:14394">{tx["I33217:18892;8259:85274;0:14394"] ?? "Избранное"}</p>
+              <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[8px] text-center uppercase w-[60px]" data-node-id="I33217:18892;8259:85274;0:14394">{tx["I33217:18892;8259:85274;0:14394"] ?? tt("Избранное")}</p>
             </div>
           </div>
           <div className="content-stretch flex gap-[9px] items-start relative shrink-0" data-node-id="I33217:18892;8259:85275" data-name="Right">
             <div className="h-[35px] relative shrink-0 w-[60px]" data-node-id="I33217:18892;8259:85276" data-name="Icons/Tab bar/Chat">
-              <p className="[word-break:break-word] absolute font-normal leading-[normal] left-0 not-italic right-0 text-[#8d94ad] text-[8px] text-center top-[calc(50%+7.5px)] uppercase" data-node-id="I33217:18892;8259:85276;3052:54563">{tx["I33217:18892;8259:85276;3052:54563"] ?? "Сообщения"}</p>
+              <p className="[word-break:break-word] absolute font-normal leading-[normal] left-0 not-italic right-0 text-[#8d94ad] text-[8px] text-center top-[calc(50%+7.5px)] uppercase" data-node-id="I33217:18892;8259:85276;3052:54563">{tx["I33217:18892;8259:85276;3052:54563"] ?? tt("Сообщения")}</p>
               <div className="absolute inset-[0_33.33%_42.86%_33.33%]" data-node-id="I33217:18892;8259:85276;3052:54564" data-name="Combined Shape">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={img["imgCombinedShape1"] ?? imgCombinedShape1} />
               </div>
@@ -663,14 +664,14 @@ export default function Gen({ tx = {}, img = {} }: { tx?: Record<string, string 
               <div className="relative shrink-0 size-[19.8px]" data-node-id="I33217:18892;8259:85277;4478:62915" data-name="Shape">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={img["imgShape"] ?? imgShape} />
               </div>
-              <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[8px] text-center uppercase w-[60px]" data-node-id="I33217:18892;8259:85277;0:14401">{tx["I33217:18892;8259:85277;0:14401"] ?? "Кабинет"}</p>
+              <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[8px] text-center uppercase w-[60px]" data-node-id="I33217:18892;8259:85277;0:14401">{tx["I33217:18892;8259:85277;0:14401"] ?? tt("Кабинет")}</p>
             </div>
           </div>
           <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col gap-[5px] items-center justify-center left-[calc(50%-0.5px)] px-[7px] top-[calc(50%-12px)] w-[60px]" data-node-id="I33217:18892;8259:85278" data-name="Icons/Tab bar - new listing">
             <div className="relative shrink-0 size-[45px]" data-node-id="I33217:18892;8259:85278;2795:49322" data-name="plus-5">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={img["imgPlus5"] ?? imgPlus5} />
             </div>
-            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[8px] text-center uppercase whitespace-nowrap" data-node-id="I33217:18892;8259:85278;2795:49325">{tx["I33217:18892;8259:85278;2795:49325"] ?? "добавить"}</p>
+            <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#8d94ad] text-[8px] text-center uppercase whitespace-nowrap" data-node-id="I33217:18892;8259:85278;2795:49325">{tx["I33217:18892;8259:85278;2795:49325"] ?? tt("добавить")}</p>
           </div>
         </div>
         <div className="bg-white h-[34px] relative shrink-0 w-[375px]" data-node-id="I33217:18892;8259:85279" data-name="iPhone X Home indicator">

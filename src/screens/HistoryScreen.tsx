@@ -1,3 +1,4 @@
+import { tt, L } from '../i18n';
 import { useState } from 'react';
 import { useStore } from '../store';
 import { ADS, SHOP } from '../data';
@@ -14,27 +15,27 @@ export function HistoryScreen({ adId, active }: { adId: number; active: boolean 
 
   return (
     <div className="bg-[#f6f7fa] min-h-full flex flex-col gap-[5px]">
-      <NavBar left={<NavBtn onClick={() => back()}>{I.back()}</NavBtn>} title="История поднятий" />
+      <NavBar left={<NavBtn onClick={() => back()}>{I.back()}</NavBtn>} title={tt("История поднятий")} />
       <div className="bg-white rounded-[21px] px-[15px] py-[20px] flex gap-[12px] items-center">
         <img alt="" src={ad.photo} className="size-[80px] rounded-[14px] object-cover shrink-0" />
         <div className="flex flex-col gap-[5px] min-w-0">
           <p className="font-bold text-[16px] leading-[20px]">{ad.price.replace(' ₼', ' AZN')}</p>
           <p className="text-[14px] leading-[17px]">{ad.title}</p>
-          <p className="text-[14px] text-[#8d94ad] leading-[17px]">Номер объявления: {SHOP.adNumber}</p>
+          <p className="text-[14px] text-[#8d94ad] leading-[17px]">{L.adNumber(SHOP.adNumber)}</p>
         </div>
       </div>
       <div className="bg-white rounded-[21px] px-[15px] py-[20px] flex flex-col gap-[20px] flex-1">
-        <p className="font-bold text-[18px] leading-[normal] text-[#2f1f19] py-[5px]">Графики</p>
+        <p className="font-bold text-[18px] leading-[normal] text-[#2f1f19] py-[5px]">{tt("Графики")}</p>
         <div className="flex flex-col gap-[15px]">
           <div className="flex gap-[8px]">
             <Chip orange selected={filter === 'all'} onClick={() => setFilter('all')}>
-              <span className="text-[14px]">Все</span>
+              <span className="text-[14px]">{tt("Все")}</span>
             </Chip>
             <Chip orange selected={filter === 'active'} onClick={() => setFilter('active')}>
-              <span className="text-[14px]">Активные</span>
+              <span className="text-[14px]">{tt("Активные")}</span>
             </Chip>
             <Chip orange selected={filter === 'done'} onClick={() => setFilter('done')}>
-              <span className="text-[14px]">Завершённые</span>
+              <span className="text-[14px]">{tt("Завершённые")}</span>
             </Chip>
           </div>
           <div className="flex flex-col">
@@ -50,7 +51,7 @@ export function HistoryScreen({ adId, active }: { adId: number; active: boolean 
                 </div>
                 <div className="flex flex-col gap-[4px] items-end text-[15px] text-right leading-[normal]">
                   <p className="font-medium">{r.done}</p>
-                  <p className={`w-[96px] ${r.active ? 'text-[#3db460]' : 'text-[#a4a4a4]'}`}>{r.active ? 'Активно' : 'Завершено'}</p>
+                  <p className={`w-[96px] ${r.active ? 'text-[#3db460]' : 'text-[#a4a4a4]'}`}>{r.active ? tt('Активно') : tt('Завершено')}</p>
                 </div>
                 <div className="h-[40px] px-[5px] flex items-center">{I.chevSmall()}</div>
               </button>
@@ -78,27 +79,27 @@ export function HistoryScreen({ adId, active }: { adId: number; active: boolean 
                     });
                   }}
                 >
-                  Повторить
+                  {tt("Повторить")}
                 </Button>
               </div>
             ) : undefined
           }
         >
           <div className="px-[15px] pt-[10px] pb-[20px] flex flex-col gap-[25px] text-[15px] leading-[18px]">
-            <p className={open.active ? 'text-[#3db460]' : 'text-[#7f8cbb]'}>{open.active ? 'Активно' : 'Завершено'}</p>
+            <p className={open.active ? 'text-[#3db460]' : 'text-[#7f8cbb]'}>{open.active ? tt('Активно') : tt('Завершено')}</p>
             <div className="flex flex-col gap-[20px]">
               <div className="flex flex-col gap-[18px]">
                 <div className="flex flex-col gap-[4px]">
-                  <span className="text-[#8d94ad]">Время</span>
+                  <span className="text-[#8d94ad]">{tt("Время")}</span>
                   <span>{open.detail.times}</span>
                 </div>
-                <Row k="Количество дней" v={open.detail.days} />
-                <Row k="Дата применения" v={open.detail.applied} />
+                <Row k={tt("Количество дней")} v={open.detail.days} />
+                <Row k={tt("Дата применения")} v={open.detail.applied} />
               </div>
               <div className="h-px bg-[#eaebf2]" />
               <div className="flex flex-col gap-[18px]">
-                <Row k="Выполнено" v={open.detail.done} />
-                {open.active && open.detail.next && <Row k="Следующее поднятие" v={open.detail.next} />}
+                <Row k={tt("Выполнено")} v={open.detail.done} />
+                {open.active && open.detail.next && <Row k={tt("Следующее поднятие")} v={open.detail.next} />}
               </div>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { SHOP, type PresetKey } from './data';
+import { setLangGlobal, type Lang } from './i18n';
 
 export type Schedule = {
   id: string;
@@ -61,6 +62,8 @@ type Ctx = {
   modalPick: string | null;
   setModalPick: (id: string | null) => void;
   resetAll: () => void;
+  lang: Lang;
+  setLang: (l: Lang) => void;
 };
 
 const KEY = 'tapaz-bump-proto-v1';
@@ -106,6 +109,17 @@ function readUrl() {
 }
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
+  // Язык: азербайджанский по умолчанию, выбор запоминается на устройстве
+  const [lang, setLangState] = useState<Lang>(() => (load<Lang>(ls(), KEY + '-lang') === 'ru' ? 'ru' : 'az'));
+  setLangGlobal(lang);
+  const setLang = useCallback((l: Lang) => {
+    setLangGlobal(l);
+    save(ls(), KEY + '-lang', l);
+    setLangState(l);
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   const url = useRef(readUrl()).current;
   const [mode] = useState(() => {
     const saved = load<{ error: boolean; loading: boolean }>(ss(), KEY + '-mode');
@@ -216,8 +230,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo<Ctx>(
-    () => ({ data, setData, stack, push, back, replaceTop, replaceStack, toast, showToast, hideToast, mode, modalPick, setModalPick, resetAll }),
-    [data, setData, stack, push, back, replaceTop, replaceStack, toast, showToast, hideToast, mode, modalPick, resetAll],
+    () => ({ data, setData, stack, push, back, replaceTop, replaceStack, toast, showToast, hideToast, mode, modalPick, setModalPick, resetAll, lang, setLang }),
+    [data, setData, stack, push, back, replaceTop, replaceStack, toast, showToast, hideToast, mode, modalPick, resetAll, lang, setLang],
   );
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;
 }

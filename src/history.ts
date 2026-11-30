@@ -1,6 +1,7 @@
 import { NOW_TIME } from './data';
 import type { Application } from './store';
 import { daysLabel, nextBump, timesText, toMin } from './logic';
+import { L } from './i18n';
 
 export type HistRow = {
   key: string;
@@ -33,11 +34,11 @@ export function historyFor(adId: number, apps: Application[]): HistRow[] {
         const days = Math.ceil(count / 3);
         return {
           key: a.id,
-          title: `${count} ${count === 3 ? 'раза' : 'раз'} (каждые 8 часов)`,
+          title: L.pkg(count),
           times: t,
-          done: `0 из ${count}`,
+          done: L.doneOf(0, count),
           active: true,
-          detail: { times: t, days: daysLabel(days), applied: a.appliedAt, done: `0 из ${count}`, next: nextBump(packageTimes()) },
+          detail: { times: t, days: daysLabel(days), applied: a.appliedAt, done: L.doneOf(0, count), next: nextBump(packageTimes()) },
         };
       }
       const s = a.snap!;
@@ -47,9 +48,9 @@ export function historyFor(adId: number, apps: Application[]): HistRow[] {
         key: a.id,
         title: s.name,
         times: t,
-        done: `0 из ${total}`,
+        done: L.doneOf(0, total),
         active: true,
-        detail: { times: t, days: daysLabel(s.days), applied: a.appliedAt, done: `0 из ${total}`, next: nextBump(s.times) },
+        detail: { times: t, days: daysLabel(s.days), applied: a.appliedAt, done: L.doneOf(0, total), next: nextBump(s.times) },
       };
     });
   // Показываем только то, что участник применил в рамках сессии

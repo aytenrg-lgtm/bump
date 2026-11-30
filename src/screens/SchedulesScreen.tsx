@@ -1,3 +1,4 @@
+import { tt, L } from '../i18n';
 import { useEffect, useState } from 'react';
 import { useStore, type Schedule } from '../store';
 import { MAX_SCHEDULES } from '../data';
@@ -8,16 +9,16 @@ export function ScheduleSummary({ s, pad = true }: { s: Pick<Schedule, 'times' |
   return (
     <div className={`flex flex-col gap-[15px] text-[15px] leading-[normal] ${pad ? 'pb-[5px]' : ''}`}>
       <div className="flex flex-col gap-[8px]">
-        <p className="text-[#8d94ad]">Время</p>
+        <p className="text-[#8d94ad]">{tt("Время")}</p>
         <p className="text-[#212c3a]">{timesText(s.times, s.preset)}</p>
       </div>
       <div className="flex gap-[5px]">
         <div className="flex-1 flex flex-col gap-[8px]">
-          <p className="text-[#8d94ad]">Количество дней</p>
+          <p className="text-[#8d94ad]">{tt("Количество дней")}</p>
           <p className="text-[#212c3a]">{daysLabel(s.days)}</p>
         </div>
         <div className="flex-1 flex flex-col gap-[8px]">
-          <p className="text-[#8d94ad]">Количество поднятий</p>
+          <p className="text-[#8d94ad]">{tt("Количество поднятий")}</p>
           <p className="text-[#212c3a]">{s.times.length * s.days}</p>
         </div>
       </div>
@@ -47,10 +48,10 @@ export function SchedulesScreen({ active }: { active: boolean }) {
       <NavBar left={<NavBtn onClick={() => back()}>{I.back()}</NavBtn>} right={<NavBtn onClick={() => push({ name: 'menu', from: 'schedules' })}>{I.more()}</NavBtn>} />
       <div className="flex flex-col gap-[20px] px-[15px] pb-[20px] flex-1">
         <div className="flex h-[60px] items-center justify-between py-[10px]">
-          <p className="font-bold text-[20px] leading-[normal]">График поднятий</p>
+          <p className="font-bold text-[20px] leading-[normal]">{tt("График поднятий")}</p>
           {(loading || list.length > 0) && (
             <button className="h-[40px] text-[15px] text-[#4c88f9]" onClick={create}>
-              Создать
+              {tt("Создать")}
             </button>
           )}
         </div>
@@ -73,13 +74,13 @@ export function SchedulesScreen({ active }: { active: boolean }) {
         ) : list.length === 0 ? (
           <div className="flex flex-col gap-[25px] h-[400px] items-center justify-center">
             <div className="flex flex-col gap-[15px] text-center">
-              <p className="font-medium text-[18px] leading-[normal]">У вас пока нет графиков</p>
+              <p className="font-medium text-[18px] leading-[normal]">{tt("У вас пока нет графиков")}</p>
               <p className="text-[15px] text-[#8d94ad] leading-[normal]">
-                Задайте время и количество дней поднятий один раз — и применяйте к нужным объявлениям без повторной настройки
+                {tt("Задайте время и количество дней поднятий один раз — и применяйте к нужным объявлениям без повторной настройки")}
               </p>
             </div>
             <Button h={44} className="!w-[150px] px-[30px]" onClick={create}>
-              Создать
+              {tt("Создать")}
             </Button>
           </div>
         ) : (
@@ -94,7 +95,7 @@ export function SchedulesScreen({ active }: { active: boolean }) {
                 </div>
                 <ScheduleSummary s={s} />
                 <Button h={44} onClick={() => push({ name: 'applySelect', scheduleId: s.id })}>
-                  Применить к объявлениям
+                  {tt("Применить к объявлениям")}
                 </Button>
               </div>
             ))}
@@ -103,8 +104,8 @@ export function SchedulesScreen({ active }: { active: boolean }) {
                 onClick={create}
                 className="border border-dashed border-[#b1b8c6] rounded-[14px] h-[84px] flex flex-col items-center justify-center gap-[4px]"
               >
-                <span className="font-medium text-[15px] text-[#4c88f9]">+ Новый график</span>
-                <span className="text-[14px] text-[#8d94ad]">Можно создать ещё {MAX_SCHEDULES - list.length}</span>
+                <span className="font-medium text-[15px] text-[#4c88f9]">{tt("+ Новый график")}</span>
+                <span className="text-[14px] text-[#8d94ad]">{L.canCreateMore(MAX_SCHEDULES - list.length)}</span>
               </button>
             )}
           </div>
@@ -112,7 +113,7 @@ export function SchedulesScreen({ active }: { active: boolean }) {
       </div>
 
       {active && menuFor && (
-        <Sheet title="Управление графиком" onClose={() => setMenuFor(null)}>
+        <Sheet title={tt("Управление графиком")} onClose={() => setMenuFor(null)}>
           <div className="px-[15px] pb-[34px]">
             <button
               className="w-full h-[60px] text-left text-[15px] border-b-[0.5px] border-[#f1f3f7]"
@@ -122,7 +123,7 @@ export function SchedulesScreen({ active }: { active: boolean }) {
                 push({ name: 'form', mode: 'edit', id });
               }}
             >
-              Изменить
+              {tt("Изменить")}
             </button>
             <button
               className="w-full h-[60px] text-left text-[15px] border-b-[0.5px] border-[#f1f3f7]"
@@ -131,7 +132,7 @@ export function SchedulesScreen({ active }: { active: boolean }) {
                 setMenuFor(null);
               }}
             >
-              Удалить
+              {tt("Удалить")}
             </button>
           </div>
         </Sheet>
@@ -139,8 +140,8 @@ export function SchedulesScreen({ active }: { active: boolean }) {
 
       {active && delFor && (
         <Popup
-          title={`Удалить график «${delFor.name}»?`}
-          text="Объявления, к которым применён этот график, продолжат подниматься до конца оплаченного срока"
+          title={L.deleteTitle(delFor.name)}
+          text={tt("Объявления, к которым применён этот график, продолжат подниматься до конца оплаченного срока")}
         >
           <Button
             kind="danger"
@@ -149,15 +150,15 @@ export function SchedulesScreen({ active }: { active: boolean }) {
               setDelFor(null);
             }}
           >
-            Удалить
+            {tt("Удалить")}
           </Button>
-          <Button onClick={() => setDelFor(null)}>Оставить</Button>
+          <Button onClick={() => setDelFor(null)}>{tt("Оставить")}</Button>
         </Popup>
       )}
 
       {active && limit && (
-        <Popup title="Достигнут лимит графиков" text="Можно создать до 3 графиков. Чтобы добавить новый, удалите один из них">
-          <Button onClick={() => setLimit(false)}>Понятно</Button>
+        <Popup title={tt("Достигнут лимит графиков")} text={tt("Можно создать до 3 графиков. Чтобы добавить новый, удалите один из них")}>
+          <Button onClick={() => setLimit(false)}>{tt("Понятно")}</Button>
         </Popup>
       )}
     </div>

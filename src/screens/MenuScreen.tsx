@@ -1,3 +1,4 @@
+import { tt } from '../i18n';
 import { useStore } from '../store';
 import { I } from '../ui';
 
@@ -15,26 +16,26 @@ export function MenuScreen({ from }: { from: 'cabinet' | 'schedules' }) {
   const onMain = from === 'cabinet';
   const items: Item[] = [
     {
-      label: 'Основное',
+      label: tt('Основное'),
       icon: ic(onMain ? 'fa/9f861.svg' : 'fa/a7552.svg', '4.17% 6.25% 6.25% 4.17%'),
       active: onMain,
       onClick: () => back(onMain ? 1 : stack.length - 1),
     },
-    { label: 'История операций', icon: ic('fa/4bfac.svg', '6.86% 10.88% 7.36% 11.53%') },
+    { label: tt('История операций'), icon: ic('fa/4bfac.svg', '6.86% 10.88% 7.36% 11.53%') },
     {
-      label: 'График поднятий',
+      label: tt('График поднятий'),
       icon: ic(onMain ? 'fa/da31f.svg' : 'fa/da31f-blue.svg'),
       active: !onMain,
       badge: true,
       onClick: () => (onMain ? replaceTop({ name: 'schedules' }) : back()),
     },
-    { label: 'Мои карты', icon: ic('fa/0f3a9.svg', '12.5% 5.67% 7.61% 8.33%') },
-    { label: 'Лимиты', icon: ic('fa/365e2.svg') },
-    { label: 'Пакеты', icon: ic('fa/0d633.svg', '11.85% 8.42% 11.36% 8.42%') },
-    { label: 'Баланс', icon: ic('fa/c4374.svg') },
-    { label: 'Инвойсы', icon: ic('fa/a2896.svg') },
+    { label: tt('Мои карты'), icon: ic('fa/0f3a9.svg', '12.5% 5.67% 7.61% 8.33%') },
+    { label: tt('Лимиты'), icon: ic('fa/365e2.svg') },
+    { label: tt('Пакеты'), icon: ic('fa/0d633.svg', '11.85% 8.42% 11.36% 8.42%') },
+    { label: tt('Баланс'), icon: ic('fa/c4374.svg') },
+    { label: tt('Инвойсы'), icon: ic('fa/a2896.svg') },
     {
-      label: 'Профиль',
+      label: tt('Профиль'),
       icon: (
         <div className="relative size-[24px] shrink-0">
           <img alt="" src="fa/e5535.svg" className="absolute block" style={{ inset: '60.4% 17.33% 8.87% 16.67%' }} />
@@ -50,7 +51,7 @@ export function MenuScreen({ from }: { from: 'cabinet' | 'schedules' }) {
           <button className="h-[60px] pr-[15px] flex items-center" onClick={() => back()}>
             {I.close()}
           </button>
-          <p className="absolute left-[45px] right-[45px] text-center font-medium text-[16px] pointer-events-none">Меню</p>
+          <p className="absolute left-[45px] right-[45px] text-center font-medium text-[16px] pointer-events-none">{tt("Меню")}</p>
         </div>
         <div className="grid grid-cols-2 gap-[10px] px-[15px] py-[10px]">
           {items.map((it) => (
@@ -62,7 +63,7 @@ export function MenuScreen({ from }: { from: 'cabinet' | 'schedules' }) {
               {it.icon}
               <span className={`text-[14px] leading-[normal] ${it.active ? 'text-[#4264fd]' : 'text-[#212c3a]'}`}>{it.label}</span>
               {it.badge && (
-                <span className="absolute right-[11.5px] top-[12px] bg-[#3db460] h-[21px] px-[10px] rounded-[100px] text-white text-[12px] flex items-center">Новинка</span>
+                <span className="absolute right-[11.5px] top-[12px] bg-[#3db460] h-[21px] px-[10px] rounded-[100px] text-white text-[12px] flex items-center">{tt("Новинка")}</span>
               )}
             </button>
           ))}
@@ -74,7 +75,7 @@ export function MenuScreen({ from }: { from: 'cabinet' | 'schedules' }) {
           <div className="relative size-[24px]">
             <img alt="" src="fa/0c86c.svg" className="absolute block" style={{ inset: '8.33% 6.09% 8.33% 8.33%' }} />
           </div>
-          <span className="text-[16px]">Выйти</span>
+          <span className="text-[16px]">{tt("Выйти")}</span>
         </div>
       </div>
     </div>

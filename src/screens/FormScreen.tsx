@@ -1,3 +1,4 @@
+import { tt, L, isAz } from '../i18n';
 import { useMemo, useState } from 'react';
 import { useStore, uid, type Schedule } from '../store';
 import { DAY_OPTIONS, DEFAULT_DAYS, DEFAULT_TIMES, MAX_TIMES, MIN_TIMES, PRESETS, type PresetKey } from '../data';
@@ -21,7 +22,7 @@ function nextFree(times: string[]) {
 }
 
 function autoName(list: Schedule[]) {
-  for (let n = 1; ; n++) if (!list.some((s) => s.name === `График ${n}`)) return `График ${n}`;
+  for (let n = 1; ; n++) if (!list.some((s) => s.name === L.autoName(n))) return L.autoName(n);
 }
 
 /** 2.2–2.12, 3.2–3.3, 4.8 · Форма графика. */
@@ -65,8 +66,8 @@ export function FormScreen({ mode: fmode, id, active }: { mode: 'new' | 'edit' |
     setPresetUsed(null);
     setExpanded(false);
     showToast({
-      text: 'Данные графика сброшены',
-      action: 'Отменить',
+      text: tt('Данные графика сброшены'),
+      action: tt('Отменить'),
       bottom: 90,
       onAction: () => {
         setF(prev.f);
@@ -92,7 +93,7 @@ export function FormScreen({ mode: fmode, id, active }: { mode: 'new' | 'edit' |
       }));
       if (fmode === 'modal') setModalPick(sch.id);
       back();
-      showToast({ text: `График «${name}» сохранён`, icon: true, bottom: fmode === 'modal' ? 90 : 30 });
+      showToast({ text: L.saved(name), icon: true, bottom: fmode === 'modal' ? 90 : 30 });
     }, 700);
   };
 
@@ -107,25 +108,25 @@ export function FormScreen({ mode: fmode, id, active }: { mode: 'new' | 'edit' |
     <div className="bg-[#f6f7fa] min-h-full flex flex-col gap-[5px]">
       <NavBar
         left={<NavBtn onClick={close}>{I.close()}</NavBtn>}
-        title={editing ? 'Изменить график' : 'Новый график'}
+        title={editing ? tt('Изменить график') : tt('Новый график')}
         right={
           <button onClick={reset} className={`text-[15px] text-right w-full ${canReset ? 'text-[#4c88f9]' : 'text-[#b1b8c6]'}`}>
-            Сбросить
+            {tt("Сбросить")}
           </button>
         }
       />
 
       <div className="bg-white rounded-[21px] px-[15px] py-[20px] flex flex-col gap-[15px]">
         <div className="flex flex-col gap-[10px] py-[5px]">
-          <p className="font-medium text-[18px] leading-[normal]">Время поднятий</p>
-          <p className="text-[14px] text-[#8d94ad] leading-[normal]">Поднятия повторяются каждый день</p>
+          <p className="font-medium text-[18px] leading-[normal]">{tt("Время поднятий")}</p>
+          <p className="text-[14px] text-[#8d94ad] leading-[normal]">{tt("Поднятия повторяются каждый день")}</p>
         </div>
 
         <div className="bg-[#f6f7fa] rounded-[14px] px-[15px] relative overflow-hidden">
           {shown.map((t, i) => (
             <div key={t} className="h-[55px] flex items-center gap-[12px] border-b-[0.5px] border-[#eaebf2]">
               {i >= MIN_TIMES && (
-                <button onClick={() => set({ times: times.filter((x) => x !== t) })} aria-label="Удалить время">
+                <button onClick={() => set({ times: times.filter((x) => x !== t) })} aria-label={tt("Удалить время")}>
                   {I.remove()}
                 </button>
               )}
@@ -149,35 +150,35 @@ export function FormScreen({ mode: fmode, id, active }: { mode: 'new' | 'edit' |
                 style={{ background: 'linear-gradient(180deg, rgba(246,247,250,0.1) 0%, rgba(246,247,250,0.82) 26%, #f6f7fa 63%)' }}
                 onClick={() => setExpanded(true)}
               >
-                Показать все {times.length}
+                {L.showAll(times.length)}
               </button>
             </div>
           )}
           {!collapsed && !atMax && (
             <button className="h-[55px] flex items-center gap-[10px] w-full" onClick={() => setPicker({ index: times.length, value: nextFree(times) })}>
               {I.plus()}
-              <span className="text-[15px] text-[#4c88f9]">Добавить время</span>
+              <span className="text-[15px] text-[#4c88f9]">{tt("Добавить время")}</span>
             </button>
           )}
           {expanded && presetUsed !== null && times.length > 4 && (
             <button className="h-[55px] flex items-center text-[15px] text-[#4c88f9]" onClick={() => setExpanded(false)}>
-              Свернуть
+              {tt("Свернуть")}
             </button>
           )}
           {presetUsed === null && (
             <div className="flex gap-[8px] pt-[10px] pb-[15px] overflow-x-auto noscroll -mr-[15px] pr-[15px]">
               {PRESETS.map((p) => (
                 <button key={p.key} onClick={() => applyPreset(p.key)} className="bg-white h-[40px] px-[15px] rounded-[100px] text-[15px] whitespace-nowrap shrink-0">
-                  {p.label}
+                  {tt(p.label)}
                 </button>
               ))}
             </div>
           )}
         </div>
-        {atMax && <p className="text-[13px] text-[#8d94ad] leading-[normal] -mt-[0px]">Это максимум — 23 поднятия в день</p>}
+        {atMax && <p className="text-[13px] text-[#8d94ad] leading-[normal] -mt-[0px]">{tt("Это максимум — 23 поднятия в день")}</p>}
 
         <div className="flex flex-col gap-[15px] py-[10px]">
-          <SectionTitle>Сколько дней</SectionTitle>
+          <SectionTitle>{tt("Сколько дней")}</SectionTitle>
           <div className="flex gap-[8px]">
             {DAY_OPTIONS.map((d) => (
               <Chip key={d} flex selected={f.days === d} onClick={() => set({ days: d })}>
@@ -190,11 +191,11 @@ export function FormScreen({ mode: fmode, id, active }: { mode: 'new' | 'edit' |
 
       <div className="bg-white rounded-[21px] px-[15px] py-[20px] flex flex-col gap-[15px]">
         <label className="bg-[#fafbfb] border border-[#eaebf2] rounded-[14px] h-[54px] px-[15px] flex flex-col justify-center gap-[3px]">
-          {f.name && <span className="text-[14px] text-[#8d94ad] leading-[normal]">Название графика</span>}
+          {f.name && <span className="text-[14px] text-[#8d94ad] leading-[normal]">{tt("Название графика")}</span>}
           <input
             value={f.name}
             onChange={(e) => set({ name: e.target.value })}
-            placeholder="Название графика"
+            placeholder={tt("Название графика")}
             maxLength={40}
             className="bg-transparent outline-none text-[16px] text-[#212c3a] placeholder:text-[#8d94ad] leading-[normal] w-full p-0"
           />
@@ -206,7 +207,7 @@ export function FormScreen({ mode: fmode, id, active }: { mode: 'new' | 'edit' |
 
       <BottomBar>
         <Button onClick={save} loading={saving}>
-          {fmode === 'edit' ? 'Сохранить изменения' : fmode === 'modal' ? 'Сохранить и выбрать' : 'Сохранить'}
+          {fmode === 'edit' ? tt('Сохранить изменения') : fmode === 'modal' ? tt('Сохранить и выбрать') : tt('Сохранить')}
         </Button>
       </BottomBar>
 
@@ -227,7 +228,7 @@ export function FormScreen({ mode: fmode, id, active }: { mode: 'new' | 'edit' |
       )}
 
       {active && exitAsk && (
-        <Popup title="Выйти без сохранения?" text="Изменения в графике не сохранятся">
+        <Popup title={tt("Выйти без сохранения?")} text={tt("Изменения в графике не сохранятся")}>
           <Button
             kind="outline"
             onClick={() => {
@@ -235,19 +236,19 @@ export function FormScreen({ mode: fmode, id, active }: { mode: 'new' | 'edit' |
               back();
             }}
           >
-            Выйти
+            {isAz() ? 'Çıx' : 'Выйти'}
           </Button>
-          <Button onClick={() => setExitAsk(false)}>Остаться</Button>
+          <Button onClick={() => setExitAsk(false)}>{tt("Остаться")}</Button>
         </Popup>
       )}
 
       {active && confirmEdit && (
         <Popup
-          title="Сохранить изменения?"
-          text="Там, где график уже применён, поднятия пройдут по прежнему времени. Новое время будет действовать для следующих применений."
+          title={tt("Сохранить изменения?")}
+          text={tt("Там, где график уже применён, поднятия пройдут по прежнему времени. Новое время будет действовать для следующих применений.")}
         >
           <Button kind="outline" onClick={() => setConfirmEdit(false)}>
-            Отмена
+            {tt("Отмена")}
           </Button>
           <Button
             onClick={() => {
@@ -255,14 +256,14 @@ export function FormScreen({ mode: fmode, id, active }: { mode: 'new' | 'edit' |
               doSave();
             }}
           >
-            Продолжить
+            {tt("Продолжить")}
           </Button>
         </Popup>
       )}
 
       {active && netErr && (
-        <Popup title="Внимание!" text="Пожалуйста, повторите попытку или обратитесь в нашу службу поддержки.">
-          <Button onClick={() => setNetErr(false)}>Понятно</Button>
+        <Popup title={tt("Внимание!")} text={tt("Пожалуйста, повторите попытку или обратитесь в нашу службу поддержки.")}>
+          <Button onClick={() => setNetErr(false)}>{tt("Понятно")}</Button>
         </Popup>
       )}
     </div>

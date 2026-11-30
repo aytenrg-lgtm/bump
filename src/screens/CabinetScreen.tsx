@@ -10,7 +10,7 @@ import { TabBar } from './TabBar';
 const CARD = ['33217:18882', '33217:18883', '33217:18884', '33217:18885', '33217:18886', '33217:18887', '33217:18888', '33217:18889'];
 
 export function CabinetScreen({ scrollToAds, active }: { scrollToAds?: boolean; active: boolean }) {
-  const { data, push, resetAll } = useStore();
+  const { data, push, resetAll, lang, setLang } = useStore();
   const [single, setSingle] = useState<number | null>(null);
   const taps = useRef<number[]>([]);
   const ref = useRef<HTMLDivElement>(null);
@@ -35,6 +35,7 @@ export function CabinetScreen({ scrollToAds, active }: { scrollToAds?: boolean; 
     },
     'I33217:18820;11320:88190': () => push({ name: 'menu' }),
     '33217:18969': () => push({ name: 'schedules' }),
+    'lang-switch': () => setLang(lang === 'az' ? 'ru' : 'az'),
     '33217:18870': () => push({ name: 'promoteSelect' }),
   };
   CARD.forEach((id, i) => {
@@ -46,6 +47,7 @@ export function CabinetScreen({ scrollToAds, active }: { scrollToAds?: boolean; 
   return (
     <div ref={ref}>
       <GenWrap
+        key={lang}
         scope="cabinet"
         on={on}
         hide={['33217:18891', '33217:18892']}
