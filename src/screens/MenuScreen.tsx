@@ -24,7 +24,7 @@ export function MenuScreen({ from }: { from: 'cabinet' | 'schedules' }) {
     { label: tt('История операций'), icon: ic('fa/4bfac.svg', '6.86% 10.88% 7.36% 11.53%') },
     {
       label: tt('График поднятий'),
-      icon: ic(onMain ? 'fa/da31f.svg' : 'fa/da31f-blue.svg'),
+      icon: ic(onMain ? 'fa/bump-up.svg' : 'fa/bump-up-blue.svg'),
       active: !onMain,
       badge: true,
       onClick: () => (onMain ? replaceTop({ name: 'schedules' }) : back()),

@@ -52,7 +52,7 @@ export function CabinetScreen({ scrollToAds, active }: { scrollToAds?: boolean; 
         on={on}
         hide={['33217:18891', '33217:18892']}
       >
-        <Cabinet tx={{ '33217:18827': `${money(data.balance)} ₼` }} />
+        <Cabinet img={{ imgIcon: "fa/bump-up-21.svg" }} tx={{ '33217:18827': `${money(data.balance)} ₼` }} />
       </GenWrap>
       <TabBar />
       {single !== null && active && (
